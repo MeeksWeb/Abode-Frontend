@@ -1,0 +1,43 @@
+import { FiArrowRight } from "react-icons/fi";
+import { Link } from "react-router";
+import type { Property } from "~/type";
+import FeaturedCard from "./FeaturedCard";
+
+const Featured = ({ properties }: { properties: Property[] }) => {
+  const featured = properties
+    .filter((property) => property.featured === true)
+    .slice(0, 3);
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-16">
+      {/* Section heading */}
+      <div className="flex items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col gap-5">
+          <span className="bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium">
+            Featured Properties
+          </span>
+
+          <h2 className="text-3xl md:text-4xl font-semibold ">
+            Handpicked for you
+          </h2>
+        </div>
+
+        <Link
+          to="/properties"
+          className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors"
+        >
+          View All Properties
+          <FiArrowRight size={18} />
+        </Link>
+      </div>
+
+      {/* Property grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featured.map((feature) => (
+          <FeaturedCard key={feature.id} feature={feature} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Featured;

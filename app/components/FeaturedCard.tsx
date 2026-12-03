@@ -1,0 +1,76 @@
+import { FiHeart, FiMapPin } from "react-icons/fi";
+import { LuBath, LuBedDouble, LuSquare } from "react-icons/lu";
+import type { Property } from "~/type";
+
+const FeaturedCard = ({ feature }: { feature: Property }) => {
+  return (
+    <>
+      {/* Property card Verical */}
+      <article className="bg-white rounded-2xl overflow-hidden shadow-sm">
+        {/* Property image */}
+
+        <div className="relative">
+          <img
+            src={feature.image || "/no-image.png"}
+            alt={feature.title}
+            className="w-full h-60 object-cover rounded-2xl"
+          />
+
+          {/* Favourite button */}
+          <button
+            type="button"
+            aria-label="Save property"
+            className="absolute top-3 right-3 bg-white size-10 rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
+          >
+            <FiHeart size={20} />
+          </button>
+
+          {/* Listing type */}
+          <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
+            {feature.listingType}
+          </span>
+        </div>
+
+        {/* Property information */}
+        <div className="p-4">
+          <h3 className="text-xl font-semibold">{feature.title}</h3>
+
+          {/* Location */}
+          <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
+            <FiMapPin size={16} />
+            <span>{feature.location}</span>
+          </div>
+
+          {/* Price */}
+          <div className="flex items-baseline gap-1 mt-3">
+            <h4 className="text-primary text-xl font-bold">
+              ₦{feature.price.toLocaleString()}
+            </h4>
+          </div>
+
+          {/* Property specifications */}
+          <div className="flex items-center justify-between gap-3 flex-wrap mt-4 text-sm">
+            <div className="flex items-center gap-2">
+              <LuBedDouble size={18} />
+              <span>{feature.bedrooms} Beds</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuBath size={18} />
+              <span>{feature.bathrooms} Baths</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuSquare size={17} />
+              <span>
+                {feature.area} {feature.areaUnit}
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </>
+  );
+};
+
+export default FeaturedCard;
