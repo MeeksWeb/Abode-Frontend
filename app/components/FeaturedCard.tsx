@@ -8,7 +8,7 @@ const FeaturedCard = ({ feature }: { feature: Property }) => {
     <>
       {/* Property card Verical */}
       <Link to={`/properties/${feature.id}`}>
-        <article className="bg-white rounded-2xl overflow-hidden shadow-sm">
+        <article className="bg-neutral-100/70 hover:bg-neutral-100 rounded-2xl overflow-hidden">
           {/* Property image */}
 
           <div className="relative">

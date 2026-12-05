@@ -3,19 +3,9 @@ import { Link } from "react-router";
 import { FiCalendar, FiChevronRight, FiHeart, FiMapPin } from "react-icons/fi";
 
 import { useState } from "react";
-import {
-  LuBath,
-  LuBedDouble,
-  LuCarFront,
-  LuCookingPot,
-  LuDoorOpen,
-  LuGem,
-  LuHouse,
-  LuShieldCheck,
-  LuSquare,
-  LuUserRound,
-  LuWaves,
-} from "react-icons/lu";
+import { LuGem, LuHouse, LuUserRound } from "react-icons/lu";
+import PropertyFeatures from "~/components/property/PropertyFeatures";
+import PropertySpecifications from "~/components/property/PropertySpecifications";
 import { agents } from "~/data/db.json";
 import type { Property } from "~/type";
 import type { Route } from "./+types";
@@ -186,47 +176,7 @@ const details = ({ loaderData }: PropertyProps) => {
           </p>
 
           {/* Property specifications */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
-            <div className="flex items-center gap-3 bg-neutral-50 rounded-xl p-4">
-              <LuBedDouble size={26} />
-
-              <div>
-                <p className="text-lg font-semibold">{property.bedrooms}</p>
-                <p className="text-xs text-neutral-500">Bedrooms</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 bg-neutral-50 rounded-xl p-4">
-              <LuBath size={26} />
-
-              <div>
-                <p className="text-lg font-semibold">{property.bathrooms}</p>
-                <p className="text-xs text-neutral-500">Bathrooms</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 bg-neutral-50 rounded-xl p-4">
-              <LuSquare size={26} />
-
-              <div>
-                <p className="text-lg font-semibold">
-                  {property.area} {property.areaUnit}
-                </p>
-                <p className="text-xs text-neutral-500">Property Area</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 bg-neutral-50 rounded-xl p-4">
-              <LuCarFront size={26} />
-
-              <div>
-                <p className="text-lg font-semibold">
-                  {property.parkingSpaces}
-                </p>
-                <p className="text-xs text-neutral-500">Car Spaces</p>
-              </div>
-            </div>
-          </div>
+          <PropertySpecifications property={property} />
         </div>
 
         {/* Key details */}
@@ -265,53 +215,7 @@ const details = ({ loaderData }: PropertyProps) => {
       </section>
 
       {/* Property features */}
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold mb-6">Features</h2>
-
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuCookingPot size={24} />
-            </div>
-            <span>Fitted Kitchen</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuBedDouble size={24} />
-            </div>
-            <span>En-suite Bedrooms</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuWaves size={24} />
-            </div>
-            <span>Swimming Pool</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuDoorOpen size={24} />
-            </div>
-            <span>Balcony</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuShieldCheck size={24} />
-            </div>
-            <span>24/7 Security</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="size-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-              <LuCarFront size={24} />
-            </div>
-            <span>Ample Parking</span>
-          </div>
-        </div>
-      </section>
+      <PropertyFeatures />
     </main>
   );
 };

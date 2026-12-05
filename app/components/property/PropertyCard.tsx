@@ -11,148 +11,147 @@ const PropertyCard = ({
   listView: boolean;
 }) => {
   const vertical = (
-    <article className="bg-white rounded-2xl overflow-hidden shadow-sm">
-      {/* Property image */}
-      <div className="relative">
-        <Link to={`/properties/${property.id}`}>
+    <Link to={`/properties/${property.id}`}>
+      <article className="bg-neutral-100 rounded-2xl overflow-hidden">
+        {/* Property image */}
+        <div className="relative">
           <img
             src={property.image || "/no-image.png"}
             alt={property.title}
             className="w-full h-72 lg:h-80 object-cover rounded-2xl"
           />
-        </Link>
 
-        <button
-          type="button"
-          aria-label="Save property"
-          className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
-        >
-          <FiHeart size={22} />
-        </button>
+          <button
+            type="button"
+            aria-label="Save property"
+            className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
+          >
+            <FiHeart size={22} />
+          </button>
 
-        {/* Listing type */}
-        <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
-          {property.listingType}
-        </span>
-      </div>
-
-      {/* Property information */}
-      <div className="p-5">
-        <Link to="/properties/1">
-          <h2 className="text-2xl font-semibold">{property.title}</h2>
-        </Link>
-
-        <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
-          <FiMapPin size={17} />
-          <span>{property.location}</span>
+          {/* Listing type */}
+          <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
+            {property.listingType}
+          </span>
         </div>
 
-        <div className="flex items-baseline gap-2 mt-4">
-          <p className="text-primary text-2xl font-bold">
-            ₦{property.price.toLocaleString()}
-          </p>
+        {/* Property information */}
+        <div className="p-5">
+          <Link to="/properties/1">
+            <h2 className="text-2xl font-semibold">{property.title}</h2>
+          </Link>
+
+          <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
+            <FiMapPin size={17} />
+            <span>{property.location}</span>
+          </div>
+
+          <div className="flex items-baseline gap-2 mt-4">
+            <p className="text-primary text-2xl font-bold">
+              ₦{property.price.toLocaleString()}
+            </p>
+          </div>
+
+          {/* Property specifications */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-5 text-sm">
+            <div className="flex items-center gap-2">
+              <LuBedDouble size={20} />
+              <span>{property.bedrooms} Beds</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuBath size={20} />
+              <span>{property.bathrooms} Baths</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuSquare size={18} />
+              <span>
+                {property.area} {property.areaUnit}{" "}
+              </span>
+            </div>
+          </div>
         </div>
-
-        {/* Property specifications */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mt-5 text-sm">
-          <div className="flex items-center gap-2">
-            <LuBedDouble size={20} />
-            <span>{property.bedrooms} Beds</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuBath size={20} />
-            <span>{property.bathrooms} Baths</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuSquare size={18} />
-            <span>
-              {property.area} {property.areaUnit}{" "}
-            </span>
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
+    </Link>
   );
 
   const horizontal = (
-    <article className="flex flex-row bg-white rounded-2xl overflow-hidden shadow-sm">
-      {/* Property image */}
-      <div className="relative w-[45%] shrink-0">
-        <Link
-          className="absolute inset-0 md:static"
-          to={`/properties/${property.id}`}
-        >
+    <Link className=" md:static" to={`/properties/${property.id}`}>
+      <article className="flex flex-row bg-neutral-100 rounded-2xl overflow-hidden">
+        {/* Property image */}
+        <div className="relative w-[45%] shrink-0">
           <img
             src={property.image || "/no-image.png"}
             alt={property.title}
-            className="w-full h-full md:h-64 object-cover rounded-2xl"
+            className="w-full h-full object-cover rounded-2xl max-md:absolute max-md:inset-0 md:h-64"
           />
-        </Link>
 
-        <button
-          type="button"
-          aria-label="Save property"
-          className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
-        >
-          <FiHeart size={22} />
-        </button>
+          <button
+            type="button"
+            aria-label="Save property"
+            className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
+          >
+            <FiHeart size={22} />
+          </button>
 
-        {/* Listing type */}
-        <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
-          {property.listingType}
-        </span>
-      </div>
-
-      {/* Property information */}
-      <div className="flex min-w-0 flex-1 flex-col justify-center wrap-break-word p-3 md:p-6">
-        <Link to={`/properties/${property.id}`}>
-          <h2 className="text-base font-semibold md:text-2xl">{property.title}</h2>
-        </Link>
-
-        {/* Location */}
-        <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
-          <FiMapPin size={17} className="shrink-0" />
-          <span className="min-w-0">{property.location}</span>
+          {/* Listing type */}
+          <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
+            {property.listingType}
+          </span>
         </div>
 
-        {/* Price */}
-        <div className="mt-2 md:mt-4">
-          <p className="text-primary text-base font-bold md:text-2xl">
-            ₦{property.price.toLocaleString()}
-          </p>
+        {/* Property information */}
+        <div className="flex min-w-0 flex-1 flex-col justify-center wrap-break-word p-3 md:p-6">
+          <Link to={`/properties/${property.id}`}>
+            <h2 className="text-base font-semibold md:text-2xl">
+              {property.title}
+            </h2>
+          </Link>
+
+          {/* Location */}
+          <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
+            <FiMapPin size={17} className="shrink-0" />
+            <span className="min-w-0">{property.location}</span>
+          </div>
+
+          {/* Price */}
+          <div className="mt-2 md:mt-4">
+            <p className="text-primary text-base font-bold md:text-2xl">
+              ₦{property.price.toLocaleString()}
+            </p>
+          </div>
+
+          {/* Property specifications */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs md:mt-5 md:gap-6 md:text-sm">
+            <div className="flex items-center gap-2">
+              <LuBedDouble size={20} />
+              <span>{property.bedrooms} Beds</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuBath size={20} />
+              <span>{property.bathrooms} Baths</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LuSquare size={18} />
+              <span>
+                {property.area} {property.areaUnit}
+              </span>
+            </div>
+          </div>
+
+          <Link
+            to={`/properties/${property.id}`}
+            className="flex items-center gap-2 text-primary font-medium text-sm mt-3 md:mt-6 w-fit"
+          >
+            View property
+            <FiArrowRight size={18} />
+          </Link>
         </div>
-
-        {/* Property specifications */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs md:mt-5 md:gap-6 md:text-sm">
-          <div className="flex items-center gap-2">
-            <LuBedDouble size={20} />
-            <span>{property.bedrooms} Beds</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuBath size={20} />
-            <span>{property.bathrooms} Baths</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuSquare size={18} />
-            <span>
-              {property.area} {property.areaUnit}
-            </span>
-          </div>
-        </div>
-
-        <Link
-          to={`/properties/${property.id}`}
-          className="flex items-center gap-2 text-primary font-medium text-sm mt-3 md:mt-6 w-fit"
-        >
-          View property
-          <FiArrowRight size={18} />
-        </Link>
-      </div>
-    </article>
+      </article>
+    </Link>
   );
 
   return listView ? horizontal : vertical;
