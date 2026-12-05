@@ -1,4 +1,5 @@
 import { FiGrid, FiList } from "react-icons/fi";
+import { useSearchParams } from "react-router";
 import type { Property } from "~/type";
 
 type SortProps = {
@@ -14,6 +15,14 @@ const PropertySort = ({
   listView,
   setListView,
 }: SortProps) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const sortingFunction = (value: string) => {
+    const params = new URLSearchParams(searchParams); //helps to copy existing url, incase you are searched for apartment...
+    params.set("sort", value); //adds your sorting to the url using key:value pairs
+    setSearchParams(params);
+  };
+
   return (
     <section className="flex flex-wrap items-center justify-between gap-4 mb-8">
       <p className="text-neutral-500 text-sm">
@@ -54,12 +63,14 @@ const PropertySort = ({
             <select
               id="sort"
               name="sort"
+              value={searchParams.get("sort") || "price"}
+              onChange={(e) => sortingFunction(e.target.value)}
               className="bg-transparent text-sm font-medium cursor-pointer"
             >
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
-              <option value="price-asc">Lowest price</option>
-              <option value="price-desc">Highest price</option>
+              <option value="-date">Newest</option>
+              <option value="date">Oldest</option>
+              <option value="price">Lowest price</option>
+              <option value="-price">Highest price</option>
             </select>
           </div>
         </div>

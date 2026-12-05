@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Property } from "~/type";
 import type { Route } from "./+types";
 
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import PropertyCard from "~/components/property/PropertyCard";
 import PropertySearch from "~/components/property/PropertySearch";
 import PropertySort from "~/components/property/PropertySort";
@@ -13,11 +13,13 @@ export async function loader({
   // Logic for search
   const newUrl = new URL(request.url);
 
-  //These get by name of the input field
+  //These gets the input field by name
   const listingType = newUrl.searchParams.get("listingType");
   const locationId = newUrl.searchParams.get("locationId");
   const propertyType = newUrl.searchParams.get("propertyType");
   const bedrooms = newUrl.searchParams.get("bedrooms");
+
+  const sort = newUrl.searchParams.get("sort"); //sort, isnt part of the home search
 
   // helps to avoid error incase a user clicks only the buy or sell and not fill the other input fields before submitting....it skips the empty fields
   const params = new URLSearchParams();
@@ -38,6 +40,10 @@ export async function loader({
     params.set("bedrooms", bedrooms);
   }
 
+  if (sort) {
+    params.set("_sort", sort); //sort
+  }
+
   const apiUrl = import.meta.env.VITE_API_URL;
   const res = await fetch(`${apiUrl}/properties?${params.toString()}`);
   const data = await res.json();
@@ -50,6 +56,14 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
+
+  // This resets pagination to the first page when the user searches or sorts.
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchParams]);
+
   const postPerPage = 6;
   const totalPages = Math.ceil(properties.length / postPerPage);
   const indexOfLastPost = currentPage * postPerPage;

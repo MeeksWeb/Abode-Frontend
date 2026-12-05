@@ -1,12 +1,6 @@
 import { Link } from "react-router";
 
-import {
-  FiCalendar,
-  FiChevronRight,
-  FiHeart,
-  FiMapPin,
-  FiMessageCircle,
-} from "react-icons/fi";
+import { FiCalendar, FiChevronRight, FiHeart, FiMapPin } from "react-icons/fi";
 
 import { useState } from "react";
 import {
@@ -19,8 +13,10 @@ import {
   LuHouse,
   LuShieldCheck,
   LuSquare,
+  LuUserRound,
   LuWaves,
 } from "react-icons/lu";
+import { agents } from "~/data/db.json";
 import type { Property } from "~/type";
 import type { Route } from "./+types";
 
@@ -41,10 +37,11 @@ type PropertyProps = {
 };
 const details = ({ loaderData }: PropertyProps) => {
   const { property } = loaderData;
+  const agent = agents.find(({ id }) => id === property.agentId);
   const [displayImage, setDisplayImage] = useState(property.image);
 
   return (
-    <main className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+    <main className="max-w-7xl mx-auto py-10">
       <div className="flex items-center gap-3 text-sm text-neutral-500 mb-8">
         <Link to="/">Home</Link>
 
@@ -133,18 +130,48 @@ const details = ({ loaderData }: PropertyProps) => {
               type="button"
               className="flex items-center justify-center gap-3 bg-primary text-white h-14 rounded-xl font-medium cursor-pointer hover:bg-primary/90 transition-colors"
             >
-              <FiMessageCircle size={22} />
-              Contact Agent
-            </button>
-
-            <button
-              type="button"
-              className="flex items-center justify-center gap-3 bg-neutral-100 h-14 rounded-xl font-medium cursor-pointer hover:bg-neutral-200 transition-colors"
-            >
               <FiCalendar size={22} />
               Schedule a Visit
             </button>
           </div>
+
+          {/* Listing agent */}
+          {agent && (
+            <Link
+              to="/agents"
+              className="mt-5 flex w-full items-center gap-3 rounded-xl bg-neutral-100 p-4 hover:bg-neutral-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {agent.image ? (
+                <img
+                  src={agent.image}
+                  alt=""
+                  className="size-12 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <LuUserRound
+                  size={24}
+                  className="shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-neutral-600">
+                  Listed by
+                </span>
+                <span className="block font-semibold">{agent.name}</span>
+                {agent.bio && (
+                  <span className="mt-0.5 block text-sm text-neutral-600">
+                    {agent.bio}
+                  </span>
+                )}
+              </span>
+              <FiChevronRight
+                size={18}
+                className="shrink-0 text-primary"
+                aria-hidden="true"
+              />
+            </Link>
+          )}
         </div>
       </section>
 
