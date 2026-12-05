@@ -15,6 +15,7 @@ const PropertySort = ({
   listView,
   setListView,
 }: SortProps) => {
+  
   const [searchParams, setSearchParams] = useSearchParams();
 
   const sortingFunction = (value: string) => {
