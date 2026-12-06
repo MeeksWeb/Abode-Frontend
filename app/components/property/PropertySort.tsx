@@ -7,6 +7,7 @@ type SortProps = {
   listView: boolean;
   setListView: (listView: boolean) => void;
   properties: Property[];
+  currentPost: Property[];
 };
 
 const PropertySort = ({
@@ -14,8 +15,8 @@ const PropertySort = ({
   postPerPage,
   listView,
   setListView,
+  currentPost,
 }: SortProps) => {
-  
   const [searchParams, setSearchParams] = useSearchParams();
 
   const sortingFunction = (value: string) => {
@@ -30,7 +31,7 @@ const PropertySort = ({
         Showing
         <span className="text-gray-950 text-md font-bold ">
           {" "}
-          {properties.length}
+          {currentPost.length}
         </span>{" "}
         properties
       </p>

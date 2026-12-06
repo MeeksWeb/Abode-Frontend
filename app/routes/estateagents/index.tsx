@@ -33,7 +33,7 @@ const AgentsPage = ({ loaderData }: AgentProps) => {
   });
 
   return (
-    <main className="max-w-8xl mx-auto pt-8 pb-16">
+    <main className="max-w-8xl mx-auto pb-16">
       {/* Hero Section */}
       <section className="max-w-2xl mx-auto text-center py-12">
         <h1 className="text-5xl md:text-6xl font-semibold">

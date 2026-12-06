@@ -1,7 +1,12 @@
 import { FiSearch, FiSliders } from "react-icons/fi";
 FiSliders;
 
-const PropertySearch = () => {
+type searchProps = {
+  propertySearch: string;
+  onPropertySearch: (value: string) => void;
+};
+
+const PropertySearch = ({ propertySearch, onPropertySearch }: searchProps) => {
   return (
     <section className="flex items-center gap-4 mb-8 ">
       <form className="flex flex-1 items-center gap-3 bg-neutral-100 rounded-xl px-5 h-14">
@@ -10,7 +15,9 @@ const PropertySearch = () => {
         <input
           type="search"
           name="search"
-          placeholder="Search property type..."
+          value={propertySearch}
+          onChange={(e) => onPropertySearch(e.target.value)}
+          placeholder="Search property by name or location..."
           className="w-full bg-transparent outline-none text-sm"
         />
       </form>

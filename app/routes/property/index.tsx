@@ -22,9 +22,9 @@ export async function loader({
   const sort = newUrl.searchParams.get("sort"); //sort, isnt part of the home search
   const agentId = newUrl.searchParams.get("agentId");
 
-  // helps to avoid error incase a user clicks only the buy or sell and not fill the other input fields before submitting....it skips the empty fields
-  const params = new URLSearchParams();
+  const params = new URLSearchParams(); //copy the existing URL
 
+  // helps to avoid error incase a user clicks only the buy or sell and not fill the other input fields before submitting....it skips the empty fields
   if (listingType) {
     params.set("listingType", listingType);
   }
@@ -42,7 +42,7 @@ export async function loader({
   }
 
   if (sort) {
-    params.set("_sort", sort); //sort
+    params.set("_sort", sort); //_sort for json and sort for strapi
   }
 
   if (agentId) {
@@ -58,6 +58,19 @@ export async function loader({
 const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   const { properties } = loaderData;
   const [listView, setListView] = useState(false);
+  const [propertySearch, setPropertySearch] = useState("");
+
+  //Property Search Logic
+  const searchResult = properties.filter((property) => {
+    const result =
+      property.title
+        .toLowerCase()
+        .includes(propertySearch.toLowerCase().trim()) ||
+      property.location
+        ?.toLowerCase()
+        .includes(propertySearch.toLowerCase().trim());
+    return result;
+  });
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -70,10 +83,10 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   }, [searchParams]);
 
   const postPerPage = 6;
-  const totalPages = Math.ceil(properties.length / postPerPage);
+  const totalPages = Math.ceil(searchResult.length / postPerPage);
   const indexOfLastPost = currentPage * postPerPage;
   const indexOfFirstPost = indexOfLastPost - postPerPage;
-  const currentPost = properties.slice(indexOfFirstPost, indexOfLastPost);
+  const currentPost = searchResult.slice(indexOfFirstPost, indexOfLastPost);
 
   const renderPagination = () => (
     <section className="flex items-center justify-center gap-2 mt-12">
@@ -90,7 +103,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   );
 
   return (
-    <main className="max-w-8xl mx-auto  py-16">
+    <main className="max-w-8xl mx-auto py-16 pt-4  ">
       {/* Hero section */}
       <section className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 mb-12">
         <div>
@@ -117,11 +130,18 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
       </section>
 
       {/* Search and filter section */}
-      <PropertySearch />
+      <PropertySearch
+        propertySearch={propertySearch}
+        onPropertySearch={(value: string) => {
+          setPropertySearch(value);
+          setCurrentPage(1);
+        }}
+      />
 
       {/* Sorting & View */}
       <PropertySort
         properties={properties}
+        currentPost={currentPost}
         postPerPage={postPerPage}
         listView={listView}
         setListView={setListView}
@@ -140,7 +160,9 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
             to="/properties"
             className="inline-block bg-primary text-white px-6 py-3 rounded-lg mt-6"
           >
-            View all properties
+            <button onClick={() => setPropertySearch("")}>
+              View all properties
+            </button>
           </Link>
         </div>
       )}

@@ -19,21 +19,19 @@ const AgentCard = ({ agent }: { agent: Agent }) => {
       </Link>
 
       {/* Agent Information */}
-      <div className="p-3 ">
+      <div className="p-3">
         <div className="flex items-center gap-2">
           <h3 className="text-xl font-semibold">{agent.name}</h3>
 
           <LuBadgeCheck className="size-5 text-primary" />
         </div>
 
-        <p className="text-neutral-500 mt-1">Real Estate Agent</p>
-
-        <div className="flex items-center gap-2 mt-3 text-neutral-500 text-sm">
+        <div className="flex items-center gap-2 mt-2 text-neutral-500 text-sm">
           <FiMapPin className="size-4" />
           <span>Lagos</span>
         </div>
 
-        <p className="text-sm text-neutral-500 leading-relaxed mt-4 line-clamp-2">
+        <p className="text-sm text-neutral-500 leading-relaxed mt-2 line-clamp-2">
           {agent.bio}
         </p>
 
