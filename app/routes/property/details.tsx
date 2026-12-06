@@ -6,28 +6,35 @@ import { useState } from "react";
 import { LuGem, LuHouse, LuUserRound } from "react-icons/lu";
 import PropertyFeatures from "~/components/property/PropertyFeatures";
 import PropertySpecifications from "~/components/property/PropertySpecifications";
-import { agents } from "~/data/db.json";
-import type { Property } from "~/type";
+import type { Agent, Property } from "~/type";
 import type { Route } from "./+types";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const { id } = params as { id: string };
   const apiUrl = import.meta.env.VITE_API_URL;
 
-  const res = await fetch(`${apiUrl}/properties/${id}`);
-  const property: Property = await res.json();
+  const [propertyRes, AgentRes] = await Promise.all([
+    fetch(`${apiUrl}/properties/${id}`),
+    fetch(`${apiUrl}/agents`),
+  ]);
 
-  return { property };
+  const [property, agents] = await Promise.all([
+    propertyRes.json(),
+    AgentRes.json(),
+  ]);
+
+  return { property, agents };
 }
 
 type PropertyProps = {
   loaderData: {
     property: Property;
+    agents: Agent[];
   };
 };
 const details = ({ loaderData }: PropertyProps) => {
-  const { property } = loaderData;
-  const agent = agents.find(({ id }) => id === property.agentId);
+  const { property, agents } = loaderData;
+  const agent = agents.find((agent) => agent.id === property.agentId);
   const [displayImage, setDisplayImage] = useState(property.image);
 
   return (
