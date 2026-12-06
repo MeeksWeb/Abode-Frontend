@@ -668,7 +668,7 @@
       "slug": "amara-okafor",
       "email": "agent1@example.com",
       "phone": "",
-      "image": "/images/agents/agent-1.jpg",
+      "image": "/images/agents/Amara.jpg",
       "bio": "Specialises in premium residential properties."
     },
     {
@@ -677,7 +677,7 @@
       "slug": "daniel-adeyemi",
       "email": "agent2@example.com",
       "phone": "",
-      "image": "/images/agents/agent-2.jpg",
+      "image": "/images/agents/Daniel.jpg",
       "bio": "Helps clients find modern homes and investment properties."
     },
     {
@@ -686,7 +686,7 @@
       "slug": "zainab-bello",
       "email": "agent3@example.com",
       "phone": "",
-      "image": "/images/agents/agent-3.jpg",
+      "image": "/images/agents/Zainab.jpg",
       "bio": "Focuses on rentals and family homes."
     },
     {
@@ -695,7 +695,7 @@
       "slug": "tobi-williams",
       "email": "agent4@example.com",
       "phone": "",
-      "image": "/images/agents/agent-4.jpg",
+      "image": "/images/agents/Tobi.jpg",
       "bio": "Works with buyers across Lagos."
     }
   ],

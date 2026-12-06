@@ -13,13 +13,14 @@ export async function loader({
   // Logic for search
   const newUrl = new URL(request.url);
 
-  //These gets the input field by name
+  //These gets the brower URL value using the key added to the get()...in form, its the name
   const listingType = newUrl.searchParams.get("listingType");
   const locationId = newUrl.searchParams.get("locationId");
   const propertyType = newUrl.searchParams.get("propertyType");
   const bedrooms = newUrl.searchParams.get("bedrooms");
 
   const sort = newUrl.searchParams.get("sort"); //sort, isnt part of the home search
+  const agentId = newUrl.searchParams.get("agentId");
 
   // helps to avoid error incase a user clicks only the buy or sell and not fill the other input fields before submitting....it skips the empty fields
   const params = new URLSearchParams();
@@ -42,6 +43,10 @@ export async function loader({
 
   if (sort) {
     params.set("_sort", sort); //sort
+  }
+
+  if (agentId) {
+    params.set("agentId", agentId);
   }
 
   const apiUrl = import.meta.env.VITE_API_URL;
