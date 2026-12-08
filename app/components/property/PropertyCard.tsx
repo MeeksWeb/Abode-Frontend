@@ -1,7 +1,9 @@
 import { FiArrowRight, FiHeart, FiMapPin } from "react-icons/fi";
 import { LuBath, LuBedDouble, LuSquare } from "react-icons/lu";
 import { Link } from "react-router";
+import { useFavorite } from "~/context/FavoriteContext";
 import type { Property } from "~/type";
+import FeaturedCard from "../FeaturedCard";
 
 const PropertyCard = ({
   property,
@@ -10,71 +12,82 @@ const PropertyCard = ({
   property: Property;
   listView: boolean;
 }) => {
-  const vertical = (
-    <Link to={`/properties/${property.id}`}>
-      <article className="bg-neutral-100 rounded-2xl overflow-hidden">
-        {/* Property image */}
-        <div className="relative">
-          <img
-            src={property.image || "/no-image.png"}
-            alt={property.title}
-            className="w-full h-72 lg:h-80 object-cover rounded-2xl"
-          />
+  const { favorites, toggleFavorite } = useFavorite();
+  const saved = favorites.some((item) => item.id === property.id);
 
-          <button
-            type="button"
-            aria-label="Save property"
-            className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
-          >
-            <FiHeart size={22} />
-          </button>
+  // const vertical = (
+  //   <Link to={`/properties/${property.id}`}>
+  //     <article className="bg-neutral-100 rounded-2xl overflow-hidden">
+  //       {/* Property image */}
+  //       <div className="relative">
+  //         <img
+  //           src={property.image || "/no-image.png"}
+  //           alt={property.title}
+  //           className="w-full h-72 lg:h-80 object-cover rounded-2xl"
+  //         />
 
-          {/* Listing type */}
-          <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
-            {property.listingType}
-          </span>
-        </div>
+  //         <button
+  //           type="button"
+  //           aria-label={saved ? "Remove from favorites" : "Add to favorites"}
+  //           aria-pressed={saved}
+  //           onClick={(e) => {
+  //             e.preventDefault();
+  //             e.stopPropagation();
+  //             toggleFavorite(property);
+  //           }}
+  //           className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
+  //         >
+  //           <FiHeart
+  //             className={`size-5 text-red-500 ${saved ? "fill-red-500" : ""}`}
+  //           />
+  //         </button>
 
-        {/* Property information */}
-        <div className="p-5">
-          <Link to="/properties/1">
-            <h2 className="text-2xl font-semibold">{property.title}</h2>
-          </Link>
+  //         {/* Listing type */}
+  //         <span className="absolute top-4 left-4 bg-white rounded-full px-4 py-2 text-xs font-medium">
+  //           {property.listingType}
+  //         </span>
+  //       </div>
 
-          <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
-            <FiMapPin size={17} />
-            <span>{property.location}</span>
-          </div>
+  //       {/* Property information */}
+  //       <div className="p-5">
+  //         <Link to="/properties/1">
+  //           <h2 className="text-2xl font-semibold">{property.title}</h2>
+  //         </Link>
 
-          <div className="flex items-baseline gap-2 mt-4">
-            <p className="text-primary text-2xl font-bold">
-              ₦{property.price.toLocaleString()}
-            </p>
-          </div>
+  //         <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
+  //           <FiMapPin size={17} />
+  //           <span>{property.location}</span>
+  //         </div>
 
-          {/* Property specifications */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mt-5 text-sm">
-            <div className="flex items-center gap-2">
-              <LuBedDouble size={20} />
-              <span>{property.bedrooms} Beds</span>
-            </div>
+  //         <div className="flex items-baseline gap-2 mt-4">
+  //           <p className="text-primary text-2xl font-bold">
+  //             ₦{property.price.toLocaleString()}
+  //           </p>
+  //         </div>
 
-            <div className="flex items-center gap-2">
-              <LuBath size={20} />
-              <span>{property.bathrooms} Baths</span>
-            </div>
+  //         {/* Property specifications */}
+  //         <div className="flex flex-wrap items-center gap-8 mt-5 text-sm">
+  //           <div className="flex items-center gap-2">
+  //             <LuBedDouble size={20} />
+  //             <span>{property.bedrooms} Beds</span>
+  //           </div>
 
-            <div className="flex items-center gap-2">
-              <LuSquare size={18} />
-              <span>
-                {property.area} {property.areaUnit}{" "}
-              </span>
-            </div>
-          </div>
-        </div>
-      </article>
-    </Link>
-  );
+  //           <div className="flex items-center gap-2">
+  //             <LuBath size={20} />
+  //             <span>{property.bathrooms} Baths</span>
+  //           </div>
+
+  //           <div className="flex items-center gap-2">
+  //             <LuSquare size={18} />
+  //             <span>
+  //               {property.area} {property.areaUnit}{" "}
+  //             </span>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </article>
+  //   </Link>
+  // );
 
   const horizontal = (
     <Link className=" md:static" to={`/properties/${property.id}`}>
@@ -89,14 +102,22 @@ const PropertyCard = ({
 
           <button
             type="button"
-            aria-label="Save property"
+            aria-label={saved ? "Remove from favorites" : "Add to favorites"}
+            aria-pressed={saved}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleFavorite(property);
+            }}
             className="absolute top-4 right-4 size-11 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
           >
-            <FiHeart size={22} />
+            <FiHeart
+              className={`size-5 text-red-500 ${saved ? "fill-red-500" : ""}`}
+            />
           </button>
 
           {/* Listing type */}
-          <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
+          <span className="absolute top-5 left-4 bg-white rounded-full px-4 py-2 text-xs font-medium">
             {property.listingType}
           </span>
         </div>
@@ -154,7 +175,7 @@ const PropertyCard = ({
     </Link>
   );
 
-  return listView ? horizontal : vertical;
+  return listView ? horizontal : <FeaturedCard feature={property} />;
 };
 
 export default PropertyCard;

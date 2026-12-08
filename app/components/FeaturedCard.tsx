@@ -1,9 +1,13 @@
 import { FiHeart, FiMapPin } from "react-icons/fi";
 import { LuBath, LuBedDouble, LuSquare } from "react-icons/lu";
 import { Link } from "react-router";
+import { useFavorite } from "~/context/FavoriteContext";
 import type { Property } from "~/type";
 
 const FeaturedCard = ({ feature }: { feature: Property }) => {
+  const { favorites, toggleFavorite } = useFavorite();
+  const saved = favorites.some((favorite) => favorite.id === feature.id);
+
   return (
     <>
       {/* Property card Verical */}
@@ -21,14 +25,22 @@ const FeaturedCard = ({ feature }: { feature: Property }) => {
             {/* Favourite button */}
             <button
               type="button"
-              aria-label="Save property"
-              className="absolute top-3 right-3 bg-white size-10 rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors"
+              aria-label={saved ? "Remove from favorites" : "Add to favorites"}
+              aria-pressed={saved}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleFavorite(feature);
+              }}
+              className="absolute top-3 right-3 bg-white size-10 rounded-full flex items-center justify-center cursor-pointer transition-colors"
             >
-              <FiHeart size={20} />
+              <FiHeart
+                className={`size-5 text-red-500 ${saved ? "fill-red-500" : ""}`}
+              />
             </button>
 
             {/* Listing type */}
-            <span className="absolute bottom-3 left-3 bg-white rounded-full px-4 py-2 text-xs font-medium">
+            <span className="absolute top-4 left-4 bg-white rounded-full px-4 py-2 text-xs font-medium">
               {feature.listingType}
             </span>
           </div>

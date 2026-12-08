@@ -6,6 +6,7 @@ import { useState } from "react";
 import { LuGem, LuHouse, LuUserRound } from "react-icons/lu";
 import PropertyFeatures from "~/components/property/PropertyFeatures";
 import PropertySpecifications from "~/components/property/PropertySpecifications";
+import { useFavorite } from "~/context/FavoriteContext";
 import type { Agent, Property } from "~/type";
 import type { Route } from "./+types";
 
@@ -36,6 +37,8 @@ const details = ({ loaderData }: PropertyProps) => {
   const { property, agents } = loaderData;
   const agent = agents.find((agent) => agent.id === property.agentId);
   const [displayImage, setDisplayImage] = useState(property.image);
+  const { favorites, toggleFavorite } = useFavorite();
+  const saved = favorites.some((favorite) => favorite.id === property.id);
 
   return (
     <main className="max-w-7xl mx-auto py-10">
@@ -66,10 +69,18 @@ const details = ({ loaderData }: PropertyProps) => {
             {/* Favourite button */}
             <button
               type="button"
-              aria-label="Save property"
+              aria-label={saved ? "Remove from favorites" : "Add to favorites"}
+              aria-pressed={saved}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleFavorite(property);
+              }}
               className="absolute top-4 right-4 size-12 bg-white rounded-full flex items-center justify-center cursor-pointer hover:text-primary"
             >
-              <FiHeart size={24} />
+              <FiHeart
+                className={`size-5 text-red-500 ${saved ? "fill-red-500" : ""}`}
+              />
             </button>
           </div>
 
