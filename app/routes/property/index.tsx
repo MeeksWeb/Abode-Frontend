@@ -21,6 +21,7 @@ export async function loader({
 
   const sort = newUrl.searchParams.get("sort"); //sort, isnt part of the home search
   const agentId = newUrl.searchParams.get("agentId");
+  const city = newUrl.searchParams.get("city");
 
   const params = new URLSearchParams(); //copy the existing URL
 
@@ -49,8 +50,12 @@ export async function loader({
     params.set("agentId", agentId);
   }
 
+  if (city) {
+    params.set("city", city);
+  }
+
   const apiUrl = import.meta.env.VITE_API_URL;
-  const res = await fetch(`${apiUrl}/properties?${params.toString()}`);
+  const res = await fetch(`${apiUrl}/properties?${String(params)}`);
   const data = await res.json();
   return { properties: data };
 }
@@ -59,6 +64,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   const { properties } = loaderData;
   const [listView, setListView] = useState(false);
   const [propertySearch, setPropertySearch] = useState("");
+  const [searchParams] = useSearchParams();
 
   //Property Search Logic
   const searchResult = properties.filter((property) => {
@@ -76,8 +82,6 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   const [currentPage, setCurrentPage] = useState(1);
 
   // This resets pagination to the first page when the user searches or sorts.
-  const [searchParams] = useSearchParams();
-
   useEffect(() => {
     setCurrentPage(1);
   }, [searchParams]);

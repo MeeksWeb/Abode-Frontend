@@ -1,7 +1,9 @@
 import { useState } from "react";
 import About from "~/components/About";
+import BrowseCities from "~/components/BrowseCities";
 import Featured from "~/components/Featured";
 import HeroSection from "~/components/HeroSection";
+import Trending from "~/components/Trending";
 import type { Property } from "~/type";
 import type { Route } from "./+types";
 
@@ -25,6 +27,8 @@ const HomePage = ({ loaderData }: Route.ComponentProps) => {
       <HeroSection listingType={listingType} setListingType={setListingType} />
       <About />
       <Featured properties={properties} />
+      <BrowseCities properties={properties} />
+      <Trending properties={properties} />
     </>
   );
 };

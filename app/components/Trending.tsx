@@ -1,0 +1,47 @@
+import { FiArrowRight } from "react-icons/fi";
+import { Link } from "react-router";
+import type { Property } from "~/type";
+import FeaturedCard from "./FeaturedCard";
+
+const Trending = ({ properties }: { properties: Property[] }) => {
+  const trendings = properties
+    .filter((property) => property.trending === true)
+    .slice(0, 6);
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-16">
+      {/* Section heading */}
+      <div className="flex items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col gap-5">
+          <h2 className="text-3xl md:text-4xl font-semibold ">
+            Trending properties
+          </h2>
+        </div>
+
+        <Link
+          to="/properties"
+          className="hidden sm:flex items-center gap-3 bg-primary text-white rounded-full px-5 py-3 text-sm font-medium hover:bg-primary/90 transition-all"
+        >
+          View All Properties
+          <FiArrowRight size={18} />
+        </Link>
+      </div>
+
+      {/* Property grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {trendings.map((trending) => (
+          <FeaturedCard key={trending.id} feature={trending} />
+        ))}
+      </div>
+      {/* Mobile explore button */}
+      <Link
+        to="/properties"
+        className="sm:hidden flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 transition-all text-white rounded-full px-6 py-4 mt-6 text-sm font-medium"
+      >
+        Explore All Properties
+        <FiArrowRight size={20} />
+      </Link>
+    </section>
+  );
+};
+
+export default Trending;

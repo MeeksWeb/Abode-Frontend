@@ -23,7 +23,7 @@ const Featured = ({ properties }: { properties: Property[] }) => {
 
         <Link
           to="/properties"
-          className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors"
+          className="hidden sm:flex items-center gap-3 bg-primary text-white rounded-full px-5 py-3 text-sm font-medium hover:bg-primary/90 transition-all"
         >
           View All Properties
           <FiArrowRight size={18} />
@@ -36,6 +36,13 @@ const Featured = ({ properties }: { properties: Property[] }) => {
           <FeaturedCard key={feature.id} feature={feature} />
         ))}
       </div>
+      <Link
+        to="/properties"
+        className="sm:hidden flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 transition-all text-white rounded-full px-6 py-4 mt-6 text-sm font-medium"
+      >
+        Explore All Properties
+        <FiArrowRight size={20} />
+      </Link>
     </section>
   );
 };

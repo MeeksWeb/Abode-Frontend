@@ -7,7 +7,7 @@ const FavoritePage = () => {
   const { favorites } = useFavorite();
 
   return (
-    <main className="max-w-8xl mx-auto px-6 pt-10 pb-16">
+    <main className="max-w-8xl mx-auto pt-10 pb-16">
       <section className="mb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>

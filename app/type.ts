@@ -7,6 +7,7 @@ export type Property = {
   currency: string;
   pricePeriod: string | null;
   location?: string;
+  city: string;
   locationId: string;
   bedrooms: number;
   bathrooms: number;
@@ -15,6 +16,7 @@ export type Property = {
   propertyType: string;
   listingType: string;
   featured: boolean;
+  trending: boolean;
   image: string;
   images: string[];
   agentId: string;
