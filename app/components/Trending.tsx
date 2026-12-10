@@ -8,7 +8,7 @@ const Trending = ({ properties }: { properties: Property[] }) => {
     .filter((property) => property.trending === true)
     .slice(0, 6);
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
+    <section className="max-w-8xl mx-auto p-8 md:p-16">
       {/* Section heading */}
       <div className="flex items-end justify-between gap-4 mb-8">
         <div className="flex flex-col gap-5">

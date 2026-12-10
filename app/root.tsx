@@ -35,6 +35,7 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+
   return (
     <html lang="en">
       <head>
@@ -44,21 +45,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <NavBar />
-        <main>{children}</main>
-        <ScrollRestoration />
-        <Scripts />
+        <FavoriteProvider>
+          <NavBar />
+          <main>{children}</main>
+          <ScrollRestoration />
+          <Scripts />
+        </FavoriteProvider>
       </body>
     </html>
   );
 }
 
 export default function App() {
-  return (
-    <FavoriteProvider>
-      <Outlet />
-    </FavoriteProvider>
-  );
+  return <Outlet />;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 const About = () => {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20">
+    <section className="max-w-8xl mx-auto p-8 md:p-16">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
         {/* Left section */}
         <div className="flex flex-col items-start gap-8">
@@ -32,7 +32,7 @@ const About = () => {
 
           <Link
             to="/about"
-            className="inline-flex items-center justify-center gap-3 bg-primary text-white h-13 px-6 rounded-lg font-medium mt-8 hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center justify-center gap-3 bg-primary text-white h-13 px-6 rounded-2xl font-medium mt-8 hover:bg-primary/90 transition-colors"
           >
             More about us
             <FiArrowUpRight size={18} />

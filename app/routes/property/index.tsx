@@ -55,7 +55,7 @@ export async function loader({
   }
 
   const apiUrl = import.meta.env.VITE_API_URL;
-  const res = await fetch(`${apiUrl}/properties?${String(params)}`);
+  const res = await fetch(`${apiUrl}/properties?${params.toString()}`);
   const data = await res.json();
   return { properties: data };
 }
@@ -107,7 +107,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
   );
 
   return (
-    <main className="max-w-8xl mx-auto py-16 pt-4  ">
+    <main>
       {/* Hero section */}
       <section className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 mb-12">
         <div>
@@ -186,6 +186,15 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
           />
         ))}
       </section>
+
+      {properties.length < 6 && (
+        <Link
+          to="/properties"
+          className=" flex mt-12 mx-auto justify-center w-50 gap-3 bg-primary text-white rounded-xl px-5 py-3 text-sm font-medium hover:bg-primary/90 transition-all"
+        >
+          All Properties
+        </Link>
+      )}
 
       {/* Pagination */}
       {totalPages > 1 && renderPagination()}

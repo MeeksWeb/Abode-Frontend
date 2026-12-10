@@ -41,7 +41,7 @@ const details = ({ loaderData }: PropertyProps) => {
   const saved = favorites.some((favorite) => favorite.id === property.id);
 
   return (
-    <main className="max-w-7xl mx-auto py-10">
+    <main>
       <div className="flex items-center gap-3 text-sm text-neutral-500 mb-8">
         <Link to="/">Home</Link>
 

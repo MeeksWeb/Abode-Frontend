@@ -2,8 +2,8 @@ const index = () => {
   return (
     <main className="bg-white text-[#171717]">
       {/* Hero Section */}
-      <section className="px-6 py-20 md:px-16 lg:px-24">
-        <div className="mx-auto max-w-7xl">
+      <section>
+        <div>
           <p className="mb-5 text-sm font-semibold text-primary">ABOUT ABODE</p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">

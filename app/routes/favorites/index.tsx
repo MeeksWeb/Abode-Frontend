@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FiHeart } from "react-icons/fi";
 import { Link } from "react-router";
 import FeaturedCard from "~/components/FeaturedCard";
@@ -5,9 +6,30 @@ import { useFavorite } from "~/context/FavoriteContext";
 
 const FavoritePage = () => {
   const { favorites } = useFavorite();
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const postPerPage = 6;
+  const totalPages = Math.ceil(favorites.length / postPerPage);
+  const indexOfLastPost = currentPage * postPerPage;
+  const indexOfFirstPost = indexOfLastPost - postPerPage;
+  const currentPost = favorites.slice(indexOfFirstPost, indexOfLastPost);
+
+  const renderPagination = () => (
+    <section className="flex items-center justify-center gap-2 mt-12">
+      {Array.from({ length: totalPages }, (_, idx) => (
+        <button
+          key={idx + 1}
+          className={`size-11 rounded-lg font-medium cursor-pointer transition-all ${currentPage === idx + 1 ? "bg-primary text-white" : "hover:bg-neutral-100"}`}
+          onClick={() => setCurrentPage(idx + 1)}
+        >
+          {idx + 1}
+        </button>
+      ))}
+    </section>
+  );
 
   return (
-    <main className="max-w-8xl mx-auto pt-10 pb-16">
+    <main>
       <section className="mb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -27,7 +49,7 @@ const FavoritePage = () => {
 
       {favorites.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {favorites.map((property) => (
+          {currentPost.map((property) => (
             <FeaturedCard key={property.id} feature={property} />
           ))}
         </div>
@@ -51,6 +73,8 @@ const FavoritePage = () => {
           </Link>
         </section>
       )}
+
+      {totalPages > 1 && renderPagination()}
     </main>
   );
 };

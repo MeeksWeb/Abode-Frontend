@@ -18,8 +18,9 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
   const enugu = properties.filter(
     (property) => property.city === "Enugu",
   ).length;
+
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
+    <section className="max-w-8xl mx-auto p-8 md:p-16">
       {/* Section heading */}
       <div className="flex items-center justify-between mb-10">
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
@@ -90,7 +91,9 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
 
           <div className="absolute bottom-0 left-0 p-6 text-white">
             <h3 className="text-xl font-medium">Port Harcourt</h3>
-            <p className="text-white/80 mt-2 text-sm">{portHarcourt} Properties</p>
+            <p className="text-white/80 mt-2 text-sm">
+              {portHarcourt} Properties
+            </p>
           </div>
         </Link>
 

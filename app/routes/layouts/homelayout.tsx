@@ -10,7 +10,7 @@ export function meta({}: Route.MetaArgs) {
 
 const HomeLayout = () => {
   return (
-    <section className="w-full mx-auto px  ">
+    <section className="w-full mx-auto ">
       <Outlet />
     </section>
   );

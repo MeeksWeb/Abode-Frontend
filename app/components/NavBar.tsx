@@ -1,20 +1,19 @@
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { NavLink } from "react-router";
+import { useFavorite } from "~/context/FavoriteContext";
 
 const NavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const base = "transition text-black hover:text-(--color-primary)";
-  const active = "text-(--color-primary) font-semibold";
+  const base = "transition text-black hover:text-primary relative ";
+  const active = "text-primary font-semibold relative ";
+  const { favorites } = useFavorite();
 
   return (
     <nav className="sticky top-0 z-100 w-full border-b border-gray-200 bg-white backdrop-blur-md">
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-12">
-        <NavLink
-          to="/"
-          className="font-display text-(--color-primary) font-bold text-lg"
-        >
-          <h1 className="text-2xl" >Abode</h1>
+        <NavLink to="/" className="font-display text-primary font-bold text-lg">
+          <h1 className="text-2xl">Abode</h1>
         </NavLink>
 
         {/* DESKTOP VIEW */}
@@ -42,6 +41,11 @@ const NavBar = () => {
             className={({ isActive }) => (isActive ? active : base)}
           >
             Favorites
+            {favorites.length >= 1 && (
+              <span className="absolute -top-2 -right-1 size-4 rounded-full bg-primary text-white text-[9px] font-semibold flex items-center justify-center">
+                {favorites.length}
+              </span>
+            )}
           </NavLink>
           <NavLink
             to="/about"
@@ -53,7 +57,7 @@ const NavBar = () => {
 
         <div className="flex md:hidden items-center ">
           <button
-            className="text-(--color-primary) font-bold text-xl"
+            className="text-primary font-bold text-xl"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
@@ -91,6 +95,11 @@ const NavBar = () => {
             className={({ isActive }) => (isActive ? active : base)}
           >
             Favorites
+            {favorites.length >= 1 && (
+              <span className="absolute -top-2 -right-1 size-4 rounded-full bg-primary text-white text-[9px] font-semibold flex items-center justify-center">
+                {favorites.length}
+              </span>
+            )}
           </NavLink>
           <NavLink
             to="/about"
