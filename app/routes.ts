@@ -13,5 +13,6 @@ export default [
     route("about", "routes/about/index.tsx"),
     route("agents", "routes/estateagents/index.tsx"),
     route("favorites", "routes/favorites/index.tsx"),
+    route("cities", "routes/cities/index.tsx"),
   ]),
 ] satisfies RouteConfig;

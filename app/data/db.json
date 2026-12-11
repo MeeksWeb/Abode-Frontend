@@ -241,7 +241,7 @@
       "currency": "NGN",
       "pricePeriod": "year",
       "location": "Old GRA, PortHarcourt",
-      "city": "PortHarcourt",
+      "city": "Port Harcourt",
       "locationId": "9",
       "bedrooms": 4,
       "bathrooms": 4,
@@ -359,7 +359,7 @@
       "currency": "NGN",
       "pricePeriod": null,
       "location": "GRA, Benin City",
-      "city": "BeninCity",
+      "city": "Benin City",
       "locationId": "10",
       "bedrooms": 2,
       "bathrooms": 2,
@@ -550,7 +550,7 @@
       "currency": "NGN",
       "pricePeriod": null,
       "location": "Old GRA, Port Harcourt",
-      "city": "PortHarcourt",
+      "city": "Port Harcourt",
       "locationId": "9",
       "bedrooms": 4,
       "bathrooms": 4,
@@ -665,7 +665,7 @@
       "currency": "NGN",
       "pricePeriod": "year",
       "location": "GRA, Benin City",
-      "city": "BeninCity",
+      "city": "Benin City",
       "locationId": "10",
       "bedrooms": 2,
       "bathrooms": 2,
@@ -816,7 +816,8 @@
       "slug": "lekki-phase-1",
       "city": "Lagos",
       "state": "Lagos",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/lagos.jpg"
     },
     {
       "id": "2",
@@ -824,7 +825,8 @@
       "slug": "ikoyi",
       "city": "Lagos",
       "state": "Lagos",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/lagos.jpg"
     },
     {
       "id": "3",
@@ -832,7 +834,8 @@
       "slug": "victoria-island",
       "city": "Lagos",
       "state": "Lagos",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/lagos.jpg"
     },
     {
       "id": "4",
@@ -840,7 +843,8 @@
       "slug": "maitama",
       "city": "Abuja",
       "state": "Federal Capital Territory",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/abuja.jpg"
     },
     {
       "id": "5",
@@ -848,7 +852,8 @@
       "slug": "wuse-2",
       "city": "Abuja",
       "state": "Federal Capital Territory",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/abuja.jpg"
     },
     {
       "id": "6",
@@ -856,7 +861,8 @@
       "slug": "bodija",
       "city": "Ibadan",
       "state": "Oyo",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/ibadan.jpg"
     },
     {
       "id": "7",
@@ -864,7 +870,8 @@
       "slug": "jericho",
       "city": "Ibadan",
       "state": "Oyo",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/ibadan.jpg"
     },
     {
       "id": "8",
@@ -872,7 +879,8 @@
       "slug": "gra-abeokuta",
       "city": "Abeokuta",
       "state": "Ogun",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/abeokuta.jpg"
     },
     {
       "id": "9",
@@ -880,7 +888,8 @@
       "slug": "old-gra-port-harcourt",
       "city": "Port Harcourt",
       "state": "Rivers",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/ph.jpg"
     },
     {
       "id": "10",
@@ -888,7 +897,8 @@
       "slug": "gra-benin-city",
       "city": "Benin City",
       "state": "Edo",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/benin.jpg"
     },
     {
       "id": "11",
@@ -896,7 +906,8 @@
       "slug": "independence-layout",
       "city": "Enugu",
       "state": "Enugu",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/enugu.jpg"
     },
     {
       "id": "12",
@@ -904,7 +915,8 @@
       "slug": "nassarawa-gra",
       "city": "Kano",
       "state": "Kano",
-      "country": "Nigeria"
+      "country": "Nigeria",
+      "image": "/kano.jpg"
     }
   ]
 }

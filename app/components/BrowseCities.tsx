@@ -1,8 +1,19 @@
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router";
-import type { Property } from "~/type";
+import type { Location, Property } from "~/type";
+import CityCard from "./CityCard";
 
-const BrowseCities = ({ properties }: { properties: Property[] }) => {
+
+const BrowseCities = ({
+  properties,
+  locations,
+}: {
+  properties: Property[];
+  locations: Location[];
+}) => {
+  const cityImage = (city: string) =>
+    locations.find((location) => location.city === city)?.image ??
+    "/no-image.png";
   const lagos = properties.filter(
     (property) => property.city === "Lagos",
   ).length;
@@ -10,7 +21,7 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
     (property) => property.city === "Abuja",
   ).length;
   const portHarcourt = properties.filter(
-    (property) => property.city === "PortHarcourt",
+    (property) => property.city === "Port Harcourt",
   ).length;
   const ibadan = properties.filter(
     (property) => property.city === "Ibadan",
@@ -28,7 +39,7 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
         </h2>
 
         <Link
-          to="/properties"
+          to="/cities"
           className="hidden sm:flex items-center gap-3 bg-primary text-white rounded-full px-5 py-3 text-sm font-medium hover:bg-primary/90 transition-all"
         >
           Explore All Cities
@@ -41,10 +52,10 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
         {/* Featured city */}
         <Link
           to="/properties?city=Lagos"
-          className="relative h-105 md:h-150 lg:col-span-1 lg:row-span-2 lg:h-full rounded-2xl overflow-hidden group"
+          className="relative h-105 md:h-150 lg:col-span-1 lg:row-span-2 lg:h-full rounded-2xl overflow-hidden group "
         >
           <img
-            src="/lagos.jpg"
+            src={cityImage("Lagos")}
             alt="Lagos city"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -55,85 +66,20 @@ const BrowseCities = ({ properties }: { properties: Property[] }) => {
             <h3 className="text-3xl md:text-4xl font-semibold">Lagos</h3>
             <p className="text-white/80 mt-3">{lagos} Properties</p>
           </div>
+          <div className="absolute bottom-11 right-5 size-10 rounded-full bg-white flex items-center justify-center text-neutral-900 group-hover:bg-primary group-hover:text-white transition-colors">
+            <FiArrowUpRight size={20} />
+          </div>
         </Link>
 
         {/* Abuja */}
-        <Link
-          to="/properties?city=Abuja"
-          className="relative h-105 md:h-150 lg:h-full rounded-2xl overflow-hidden group"
-        >
-          <img
-            src="/abuja.jpg"
-            alt="Abuja city"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
-
-          <div className="absolute bottom-0 left-0 p-6 text-white">
-            <h3 className="text-xl font-medium">Abuja</h3>
-            <p className="text-white/80 mt-2 text-sm">{abuja} Properties</p>
-          </div>
-        </Link>
-
-        {/* Port Harcourt */}
-        <Link
-          to="/properties?city=PortHarcourt"
-          className="relative h-105 md:h-150 lg:h-full rounded-2xl overflow-hidden group"
-        >
-          <img
-            src="/ph.jpg"
-            alt="Port Harcourt city"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
-
-          <div className="absolute bottom-0 left-0 p-6 text-white">
-            <h3 className="text-xl font-medium">Port Harcourt</h3>
-            <p className="text-white/80 mt-2 text-sm">
-              {portHarcourt} Properties
-            </p>
-          </div>
-        </Link>
-
-        {/* Ibadan */}
-        <Link
-          to="/properties?city=Ibadan"
-          className="relative h-105 md:h-150 lg:h-full rounded-2xl overflow-hidden group"
-        >
-          <img
-            src="/ibadan.jpg"
-            alt="Ibadan city"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
-
-          <div className="absolute bottom-0 left-0 p-6 text-white">
-            <h3 className="text-xl font-medium">Ibadan</h3>
-            <p className="text-white/80 mt-2 text-sm">{ibadan} Properties</p>
-          </div>
-        </Link>
-
-        {/* Benin City */}
-        <Link
-          to="/properties?city=Enugu"
-          className="relative h-105 md:h-150 lg:h-full rounded-2xl overflow-hidden group"
-        >
-          <img
-            src="/enugu.jpg"
-            alt="Enugu"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-
-          <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
-
-          <div className="absolute bottom-0 left-0 p-6 text-white">
-            <h3 className="text-xl font-medium">Enugu</h3>
-            <p className="text-white/80 mt-2 text-sm">{enugu} Properties</p>
-          </div>
-        </Link>
+        <CityCard cityImage={cityImage} cityName="Abuja" cityCount={abuja} />
+        <CityCard
+          cityImage={cityImage}
+          cityName="Port Harcourt"
+          cityCount={portHarcourt}
+        />
+        <CityCard cityImage={cityImage} cityName="Ibadan" cityCount={ibadan} />
+        <CityCard cityImage={cityImage} cityName="Enugu" cityCount={enugu} />
       </div>
 
       {/* Mobile explore button */}
