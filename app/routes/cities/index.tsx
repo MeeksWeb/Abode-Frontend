@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
+import { Link } from "react-router";
 import CityCard from "~/components/CityCard";
 import type { Location, Property } from "~/type";
 import type { Route } from "./+types";
@@ -82,8 +83,11 @@ const index = ({ loaderData }: Route.ComponentProps) => {
             </p>
           </div>
 
-          <p className="text-sm text-neutral-500">
-            {allLocations.length} locations
+          <p className="text-sm text-neutral-500  ">
+            <span className="text-primary text-md font-bold ">
+              {searchResult.length}
+            </span>
+            {searchResult.length > 1 ? " cities" : " city"}
           </p>
         </div>
 
@@ -105,6 +109,22 @@ const index = ({ loaderData }: Route.ComponentProps) => {
             );
           })}
         </div>
+
+        {/* Fallback */}
+        {searchResult.length === 0 && (
+          <div className="col-span-full text-center py-20">
+            <h2 className="text-2xl font-semibold">No city found</h2>
+
+            <p className="text-neutral-500 mt-2">Try adjusting your search.</p>
+
+            <Link
+              to="/cities"
+              className="inline-block bg-primary text-white px-6 py-3 rounded-lg mt-6"
+            >
+              <button onClick={() => setSearch("")}>View all cities</button>
+            </Link>
+          </div>
+        )}
       </section>
     </main>
   );

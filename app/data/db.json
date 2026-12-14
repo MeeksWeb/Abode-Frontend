@@ -918,5 +918,74 @@
       "country": "Nigeria",
       "image": "/kano.jpg"
     }
-  ]
+  ],
+  "visits": [
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-17",
+      "time": "17:53",
+      "message": "jhvhvh",
+      "status": "pending",
+      "id": "QCZA2cXnVaM"
+    },
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-04",
+      "time": "18:22",
+      "message": "yuhjsnma",
+      "status": "pending",
+      "id": "8Nt089BqTF8"
+    },
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-03",
+      "time": "18:35",
+      "message": "hjjvjjh",
+      "status": "pending",
+      "id": "C0Swv_sfWmc"
+    },
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2027-01-07",
+      "time": "18:40",
+      "message": "sjbsjsx",
+      "status": "pending",
+      "id": "IGw4ybL7YRc"
+    },
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-24",
+      "time": "18:43",
+      "message": "tdjk';l'lm,ju",
+      "status": "pending",
+      "id": "_b1ct3e1Cko"
+    },
+    {
+      "propertyId": "4",
+      "agentId": "4",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-14",
+      "time": "14:09",
+      "message": "Testing",
+      "status": "pending",
+      "id": "VmSK0-pjZ6g"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

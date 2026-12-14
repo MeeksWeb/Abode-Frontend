@@ -2,8 +2,9 @@ import { Link } from "react-router";
 
 import { FiCalendar, FiChevronRight, FiHeart, FiMapPin } from "react-icons/fi";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuGem, LuHouse, LuUserRound } from "react-icons/lu";
+import Modal from "~/components/Modal";
 import PropertyFeatures from "~/components/property/PropertyFeatures";
 import PropertySpecifications from "~/components/property/PropertySpecifications";
 import { useFavorite } from "~/context/FavoriteContext";
@@ -39,6 +40,20 @@ const details = ({ loaderData }: PropertyProps) => {
   const [displayImage, setDisplayImage] = useState(property.image);
   const { favorites, toggleFavorite } = useFavorite();
   const saved = favorites.some((favorite) => favorite.id === property.id);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // prevent background scrolling
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isModalOpen]);
 
   return (
     <main>
@@ -88,6 +103,7 @@ const details = ({ loaderData }: PropertyProps) => {
           <div className="grid grid-cols-5 gap-3 mt-4">
             {property.images.map((prop) => (
               <button
+                key={prop}
                 type="button"
                 onClick={() => setDisplayImage(prop)}
                 className={`rounded-xl transition-all overflow-hidden cursor-pointer ${
@@ -136,12 +152,20 @@ const details = ({ loaderData }: PropertyProps) => {
           <div className="flex flex-col gap-3 w-full mt-10">
             <button
               type="button"
+              onClick={() => setIsModalOpen(true)}
               className="flex items-center justify-center gap-3 bg-primary text-white h-14 rounded-xl font-medium cursor-pointer hover:bg-primary/90 transition-colors"
             >
               <FiCalendar size={22} />
               Schedule a Visit
             </button>
           </div>
+          {isModalOpen && (
+            <Modal
+              setIsModalOpen={setIsModalOpen}
+              property={property}
+              agent={agent}
+            />
+          )}
 
           {/* Listing agent */}
           {agent && (

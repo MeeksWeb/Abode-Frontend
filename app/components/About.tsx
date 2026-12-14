@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { Link } from "react-router";
 
@@ -6,7 +7,13 @@ const About = () => {
     <section className="max-w-8xl mx-auto p-8 md:p-16">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
         {/* Left section */}
-        <div className="flex flex-col items-start gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-start gap-8"
+        >
           <span className="bg-neutral-100 px-4 py-2 rounded-full text-sm font-medium">
             Who we are
           </span>
@@ -17,7 +24,7 @@ const About = () => {
             className="w-full max-w-[320px] aspect-square object-cover rounded-2xl"
             loading="lazy"
           />
-        </div>
+        </motion.div>
 
         {/* Right section */}
         <div className="flex flex-col items-start justify-center">

@@ -49,10 +49,12 @@ const BrowseCities = ({
 
       {/* Cities grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:h-144 lg:grid-cols-[1.45fr_1fr_1fr] lg:grid-rows-2">
+
+
         {/* Featured city */}
         <Link
           to="/properties?city=Lagos"
-          className="relative h-105 md:h-150 lg:col-span-1 lg:row-span-2 lg:h-full rounded-2xl overflow-hidden group "
+          className="relative h-105 md:h-150 lg:col-span-1 lg:row-span-2 lg:h-full rounded-2xl overflow-hidden group"
         >
           <img
             src={cityImage("Lagos")}
@@ -71,7 +73,8 @@ const BrowseCities = ({
           </div>
         </Link>
 
-        {/* Abuja */}
+
+        {/* Other cities */}
         <CityCard cityImage={cityImage} cityName="Abuja" cityCount={abuja} />
         <CityCard
           cityImage={cityImage}
@@ -84,7 +87,7 @@ const BrowseCities = ({
 
       {/* Mobile explore button */}
       <Link
-        to="/properties"
+        to="/cities"
         className="sm:hidden flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 transition-all text-white rounded-full px-6 py-4 mt-6 text-sm font-medium"
       >
         Explore All Cities

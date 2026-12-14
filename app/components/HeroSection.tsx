@@ -1,4 +1,6 @@
+import { motion } from "motion/react";
 import Form from "./Form";
+
 type listingProps = {
   listingType: string;
   setListingType: (listingType: string) => void;
@@ -18,7 +20,12 @@ const HeroSection = ({ listingType, setListingType }: listingProps) => {
       <div className="absolute inset-0 bg-black/40" />
 
       {/* Hero content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-162.5 px-6 py-20 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 flex flex-col items-center justify-center min-h-162.5 px-6 py-20 text-center"
+      >
         <h1 className="text-white text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.1] max-w-3xl">
           FIND A PLACE TO CALL HOME
         </h1>
@@ -54,7 +61,7 @@ const HeroSection = ({ listingType, setListingType }: listingProps) => {
           {/* Search form */}
           <Form listingType={listingType} />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
