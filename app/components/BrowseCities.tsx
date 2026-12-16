@@ -48,7 +48,7 @@ const BrowseCities = ({
       </div>
 
       {/* Cities grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:h-144 lg:grid-cols-[1.45fr_1fr_1fr] lg:grid-rows-2">
+      <div  className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:h-144 lg:grid-cols-[1.45fr_1fr_1fr] lg:grid-rows-2">
 
 
         {/* Featured city */}

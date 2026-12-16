@@ -779,6 +779,7 @@
       "email": "agent1@example.com",
       "phone": "",
       "image": "/images/agents/Amara.jpg",
+      "location": "Ibadan",
       "bio": "Specialises in premium residential properties."
     },
     {
@@ -788,6 +789,7 @@
       "email": "agent2@example.com",
       "phone": "",
       "image": "/images/agents/Daniel.jpg",
+      "location": "Enugu",
       "bio": "Helps clients find modern homes and investment properties."
     },
     {
@@ -797,6 +799,7 @@
       "email": "agent3@example.com",
       "phone": "",
       "image": "/images/agents/Zainab.jpg",
+      "location": "Abuja",
       "bio": "Focuses on rentals and family homes."
     },
     {
@@ -806,6 +809,7 @@
       "email": "agent4@example.com",
       "phone": "",
       "image": "/images/agents/Tobi.jpg",
+      "location": "Lagos",
       "bio": "Works with buyers across Lagos."
     }
   ],
@@ -985,6 +989,17 @@
       "message": "Testing",
       "status": "pending",
       "id": "VmSK0-pjZ6g"
+    },
+    {
+      "propertyId": "5",
+      "agentId": "1",
+      "fullName": "Michael Victor",
+      "phone": "+2349065496843",
+      "date": "2026-12-23",
+      "time": "14:14",
+      "message": "Test 2",
+      "status": "pending",
+      "id": "KQzo8_dgaJA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

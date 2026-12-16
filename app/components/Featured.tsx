@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router";
 import type { Property } from "~/type";
@@ -32,8 +33,19 @@ const Featured = ({ properties }: { properties: Property[] }) => {
 
       {/* Property grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featured.map((feature) => (
-          <FeaturedCard key={feature.id} feature={feature} />
+        {featured.map((feature, index) => (
+          <motion.div
+            initial={{ opacity: 0, y: 25, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              ease: "easeOut",
+              delay: index * 0.12,
+            }}
+          >
+            <FeaturedCard key={feature.id} feature={feature} />
+          </motion.div>
         ))}
       </div>
       <Link

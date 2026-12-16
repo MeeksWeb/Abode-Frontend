@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import Footer from "./components/Footer";
 import NavBar from "./components/NavBar";
 import FavoriteProvider from "./context/FavoriteContext";
 
@@ -35,7 +36,6 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-
   return (
     <html lang="en">
       <head>
@@ -48,6 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <FavoriteProvider>
           <NavBar />
           <main>{children}</main>
+          <Footer />
           <ScrollRestoration />
           <Scripts />
         </FavoriteProvider>

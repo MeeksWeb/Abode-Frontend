@@ -10,7 +10,7 @@ const AgentCard = ({ agent }: { agent: Agent }) => {
         <img
           src={agent.image}
           alt={agent.name}
-            className="size-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          className="size-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
         />
       </div>
 
@@ -24,7 +24,7 @@ const AgentCard = ({ agent }: { agent: Agent }) => {
 
         <div className="flex items-center gap-2 mt-2 text-neutral-500 text-sm">
           <FiMapPin className="size-4" />
-          <span>Lagos</span>
+          <span>{agent.location}</span>
         </div>
 
         <p className="text-sm text-neutral-500 leading-relaxed mt-2 line-clamp-2">
@@ -33,14 +33,13 @@ const AgentCard = ({ agent }: { agent: Agent }) => {
 
         {/* Contact Buttons */}
 
-          <a
-            href={`mailto:${agent.email}`}
-            className="h-13 flex items-center mt-5 w-full justify-center gap-2 rounded-xl bg-primary text-white font-medium text-sm"
-          >
-            <FiMessageCircle className="size-4" />
-            Contact
-          </a>
-
+        <a
+          href={`mailto:${agent.email}`}
+          className="h-13 flex items-center mt-5 w-full justify-center gap-2 rounded-xl bg-neutral-200 text-black font-medium text-sm hover:bg-neutral-300/70 transition-all "
+        >
+          <FiMessageCircle className="size-4" />
+          Contact
+        </a>
       </div>
     </article>
   );

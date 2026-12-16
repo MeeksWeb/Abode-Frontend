@@ -69,10 +69,16 @@ const PropertySort = ({
               onChange={(e) => sortingFunction(e.target.value)}
               className="bg-transparent text-sm font-medium cursor-pointer"
             >
-              <option value="-date">Newest</option>
+              //JSON
+              {/* <option value="-date">Newest</option>
               <option value="date">Oldest</option>
               <option value="price">Lowest price</option>
-              <option value="-price">Highest price</option>
+              <option value="-price">Highest price</option> */}
+              //STRAPI
+              <option value="date:desc">Newest</option>
+              <option value="date:asc">Oldest</option>
+              <option value="price:asc">Lowest price</option>
+              <option value="price:desc">Highest price</option>
             </select>
           </div>
         </div>

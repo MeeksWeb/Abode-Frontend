@@ -6,12 +6,31 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { useState } from "react";
 import AgentCard from "~/components/AgentCard";
 import AgentSearch from "~/components/AgentSearch";
-import type { Agent } from "~/type";
+import type { Agent, StrapiAgent, StrapiResponse } from "~/type";
 
-export async function loader({ request }: Route.LoaderArgs): Promise<any> {
+export async function loader({ request }: Route.LoaderArgs) {
   const apiUrl = import.meta.env.VITE_API_URL;
-  const res = await fetch(`${apiUrl}/agents`);
-  const agents = await res.json();
+  const res = await fetch(`${apiUrl}/agents?populate=*`);
+
+  if (!res.ok) {
+    throw new Response("failed to fetch data", {
+      status: res.status,
+    });
+  }
+
+  const json: StrapiResponse<StrapiAgent> = await res.json();
+
+  const agents = json.data.map((agent) => ({
+    id: agent.id,
+    documentId: agent.documentId,
+    name: agent.name,
+    slug: agent.slug,
+    email: agent.email,
+    phone: agent.phone,
+    image: agent.image,
+    location: agent.location,
+    bio: agent.bio,
+  }));
 
   return { agents };
 }
@@ -35,7 +54,7 @@ const AgentsPage = ({ loaderData }: AgentProps) => {
   return (
     <main>
       {/* Hero Section */}
-      <section className="max-w-2xl mx-auto text-center py-12">
+      <section className="max-w-2xl mx-auto text-center pt-4 pb-12">
         <h1 className="text-5xl md:text-6xl font-semibold">
           Meet our property experts.
         </h1>
@@ -59,8 +78,6 @@ const AgentsPage = ({ loaderData }: AgentProps) => {
 
       {/* Agents Grid */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-        
         {/* Agent Card */}
         {searchResult.map((agent) => (
           <AgentCard agent={agent} key={agent.id} />

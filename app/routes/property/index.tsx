@@ -1,15 +1,13 @@
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import type { Property } from "~/type";
-import type { Route } from "./+types";
-
 import { Link, useSearchParams } from "react-router";
 import PropertyCard from "~/components/property/PropertyCard";
 import PropertySearch from "~/components/property/PropertySearch";
 import PropertySort from "~/components/property/PropertySort";
+import type { StrapiProperty, StrapiResponse } from "~/type";
+import type { Route } from "./+types";
 
-export async function loader({
-  request,
-}: Route.LoaderArgs): Promise<{ properties: Property[] }> {
+export async function loader({ request }: Route.LoaderArgs) {
   // Logic for search
   const newUrl = new URL(request.url);
 
@@ -27,37 +25,83 @@ export async function loader({
 
   // helps to avoid error incase a user clicks only the buy or sell and not fill the other input fields before submitting....it skips the empty fields
   if (listingType) {
-    params.set("listingType", listingType);
+    // params.set("listingType", listingType); JSON format
+    params.set("filters[listingType][$eq]", listingType); //Strapi format
   }
 
   if (locationId) {
-    params.set("locationId", locationId);
+    // params.set("locationId", locationId);
+    params.set("filters[locationId][$eq]", locationId);
   }
 
   if (propertyType) {
-    params.set("propertyType", propertyType);
+    // params.set("propertyType", propertyType);
+    params.set("filters[propertyType][$eq]", propertyType);
   }
 
   if (bedrooms) {
-    params.set("bedrooms", bedrooms);
+    // params.set("bedrooms", bedrooms);
+    params.set("filters[bedrooms][$eq]", bedrooms);
   }
 
   if (sort) {
-    params.set("_sort", sort); //_sort for json and sort for strapi
+    params.set("sort", sort); //_sort for json and sort for strapi
   }
 
-  if (agentId) {
-    params.set("agentId", agentId);
-  }
+  // if (agentId) {
+  //   params.set("agentId", agentId);
+  // }
 
   if (city) {
-    params.set("city", city);
+    params.set("filters[city][$eq]", city);
   }
 
   const apiUrl = import.meta.env.VITE_API_URL;
-  const res = await fetch(`${apiUrl}/properties?${params.toString()}`);
-  const data = await res.json();
-  return { properties: data };
+  const imageUrl = import.meta.env.VITE_IMAGE_URL;
+  const res = await fetch(
+    `${apiUrl}/properties?${params.toString()}&populate=*`,
+  );
+
+  if (!res.ok) {
+    throw new Response("failed to fetch data", {
+      status: res.status,
+    });
+  }
+
+  const json: StrapiResponse<StrapiProperty> = await res.json();
+  const properties = json.data.map((item) => ({
+    id: item.id,
+    documentId: item.documentId,
+    title: item.title,
+    slug: item.slug,
+    description: item.description,
+    price: item.price,
+    currency: item.currency,
+    pricePeriod: item.pricePeriod,
+    location: item.locationName,
+    locationId: item.locationId,
+    city: item.city,
+    bedrooms: item.bedrooms,
+    bathrooms: item.bathrooms,
+    area: item.area,
+    areaUnit: item.areaUnit,
+    propertyType: item.propertyType,
+    listingType: item.listingType,
+    featured: item.featured,
+    trending: item.trending,
+    image: item.image,
+    images: item.images,
+    amenities: item.amenities,
+    status: item.propertyStatus,
+    date: item.date,
+    yearBuilt: item.yearBuilt,
+    condition: item.condition,
+    parkingSpaces: item.parkingSpaces,
+    agent: item.agent,
+    locationDetails: item.location,
+  }));
+
+  return { properties };
 }
 
 const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
@@ -178,12 +222,23 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
         }
       >
         {/* Property card */}
-        {currentPost.map((property) => (
-          <PropertyCard
-            property={property}
-            listView={listView}
-            key={property.id}
-          />
+        {currentPost.map((property, index) => (
+          <motion.div
+            initial={{ opacity: 0, y: 25, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              ease: "easeOut",
+              delay: index * 0.12,
+            }}
+          >
+            <PropertyCard
+              property={property}
+              listView={listView}
+              key={property.id}
+            />
+          </motion.div>
         ))}
       </section>
 

@@ -4,7 +4,9 @@ const index = () => {
       {/* Hero Section */}
       <section>
         <div>
-          <p className="mb-5 text-sm font-semibold text-primary">ABOUT ABODE</p>
+          <p className=" mb-5 bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium ">
+            About ABODE
+          </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
             Finding a place to call home should feel effortless.
@@ -26,11 +28,11 @@ const index = () => {
       </section>
 
       {/* Introduction */}
-      <section className="px-6 py-20 md:px-16 lg:px-24">
+      <section className=" py-20 ">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-start">
           <div>
-            <p className="mb-4 text-sm font-semibold text-primary">
-              WHO WE ARE
+            <p className=" mb-5 bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium ">
+              Who we are
             </p>
 
             <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
@@ -71,8 +73,8 @@ const index = () => {
           </div>
 
           <div>
-            <p className="mb-4 text-sm font-semibold text-primary">
-              OUR MISSION
+            <p className=" mb-5 bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium ">
+              Our Misiion
             </p>
 
             <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
@@ -89,11 +91,11 @@ const index = () => {
       </section>
 
       {/* Values */}
-      <section className="px-6 py-20 md:px-16 lg:px-24">
-        <div className="mx-auto max-w-7xl">
+      <section className=" py-20 ">
+        <div>
           <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-semibold text-primary">
-              WHAT WE BELIEVE IN
+            <p className=" mb-5 bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium ">
+              What we believe in
             </p>
 
             <h2 className="text-3xl font-semibold md:text-4xl">
@@ -145,8 +147,8 @@ const index = () => {
       </section>
 
       {/* CTA */}
-      <section className="px-6 pb-20 md:px-16 lg:px-24">
-        <div className="mx-auto max-w-7xl rounded-2xl bg-primary px-8 py-16 text-center text-white md:px-16">
+      <section className=" pb-20 ">
+        <div className=" rounded-2xl bg-primary px-8 py-16 text-center text-white md:px-16">
           <h2 className="text-3xl font-semibold md:text-4xl">
             Your next chapter starts with Abode.
           </h2>

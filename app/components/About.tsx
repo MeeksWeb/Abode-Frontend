@@ -8,10 +8,10 @@ const About = () => {
       <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
         {/* Left section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
           className="flex flex-col items-start gap-8"
         >
           <span className="bg-neutral-100 px-4 py-2 rounded-full text-sm font-medium">
@@ -27,7 +27,13 @@ const About = () => {
         </motion.div>
 
         {/* Right section */}
-        <div className="flex flex-col items-start justify-center">
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="flex flex-col items-start justify-center"
+        >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.3]">
             Finding the right home should be simple. At Abode, we connect you
             with exceptional properties to buy or rent.{" "}
@@ -44,7 +50,7 @@ const About = () => {
             More about us
             <FiArrowUpRight size={18} />
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
