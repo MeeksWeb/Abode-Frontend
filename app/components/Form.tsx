@@ -1,10 +1,7 @@
-import { Form as RouterForm, useNavigation } from "react-router";
+import { Form as RouterForm } from "react-router";
 import SelectForm from "./SelectForm";
 
 const Form = ({ listingType }: { listingType: string }) => {
-  const navigation = useNavigation();
-  const isLoading = navigation.state !== "idle";
-
   return (
     <>
       <RouterForm
@@ -57,11 +54,10 @@ const Form = ({ listingType }: { listingType: string }) => {
 
         {/* Search button */}
         <button
-          disabled={isLoading}
           type="submit"
           className="bg-primary text-white font-semibold h-14 px-8 rounded-xl cursor-pointer hover:bg-primary/90 transition-colors"
         >
-          {isLoading ? "Searching..." : "Search Properties"}
+          Search Properties
         </button>
       </RouterForm>
     </>

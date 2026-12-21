@@ -8,36 +8,91 @@ import Modal from "~/components/Modal";
 import PropertyFeatures from "~/components/property/PropertyFeatures";
 import PropertySpecifications from "~/components/property/PropertySpecifications";
 import { useFavorite } from "~/context/FavoriteContext";
-import type { Agent, Property } from "~/type";
+import type { Property, StrapiProperty, StrapiResponse } from "~/type";
 import type { Route } from "./+types";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const { id } = params as { id: string };
   const apiUrl = import.meta.env.VITE_API_URL;
+  const imageUrl = import.meta.env.VITE_STRAPI_URL;
 
-  const [propertyRes, AgentRes] = await Promise.all([
-    fetch(`${apiUrl}/properties/${id}`),
-    fetch(`${apiUrl}/agents`),
-  ]);
+  const propertyRes = await fetch(
+    `${apiUrl}/properties?filters[id][$eq]=${id}&populate=*`,
+  );
 
-  const [property, agents] = await Promise.all([
-    propertyRes.json(),
-    AgentRes.json(),
-  ]);
+  if (!propertyRes.ok) {
+    throw new Response("Failed to fetch data", {
+      status: !propertyRes.ok && propertyRes.status,
+    });
+  }
 
-  return { property, agents };
+  const propertyJson: StrapiResponse<StrapiProperty> = await propertyRes.json();
+
+  const propertyData = propertyJson.data[0];
+  if (!propertyData) {
+    throw new Response("Project not found", { status: 404 });
+  }
+
+  const property = {
+    id: propertyData.id,
+    documentId: propertyData.documentId,
+    title: propertyData.title,
+    slug: propertyData.slug,
+    description: propertyData.description,
+    price: propertyData.price,
+    currency: propertyData.currency,
+    pricePeriod: propertyData.pricePeriod,
+    location: propertyData.locationName,
+    locationId: propertyData.locationId,
+    city: propertyData.city,
+    bedrooms: propertyData.bedrooms,
+    bathrooms: propertyData.bathrooms,
+    area: propertyData.area,
+    areaUnit: propertyData.areaUnit,
+    propertyType: propertyData.propertyType,
+    listingType: propertyData.listingType,
+    featured: propertyData.featured,
+    trending: propertyData.trending,
+    houseimage: propertyData.houseimage?.url ?? "/no-image.jpg",
+    images: propertyData.images,
+    amenities: propertyData.amenities,
+    propertyStatus: propertyData.propertyStatus,
+    date: propertyData.date,
+    yearBuilt: propertyData.yearBuilt,
+    condition: propertyData.condition,
+    parkingSpaces: propertyData.parkingSpaces,
+    agent: propertyData.agent
+      ? {
+          ...propertyData.agent,
+          location: propertyData.agent.location ?? "",
+          image: propertyData.agent.image
+            ? `${propertyData.agent.image}`
+            : "/no-image.png",
+        }
+      : null,
+    agentId: propertyData.agent?.id ?? 0,
+    locationDetails: propertyData.location
+      ? {
+          ...propertyData.location,
+          cityimage: propertyData.location.cityimage?.url ?? "/no-image.png",
+        }
+      : null,
+  };
+
+  return { property };
 }
 
 type PropertyProps = {
   loaderData: {
     property: Property;
-    agents: Agent[];
+    // agents: Agent[];
   };
 };
 const details = ({ loaderData }: PropertyProps) => {
-  const { property, agents } = loaderData;
-  const agent = agents.find((agent) => agent.id === property.agentId);
-  const [displayImage, setDisplayImage] = useState(property.image);
+  const { property } = loaderData;
+
+  const agent = property.agent;
+  const [displayImage, setDisplayImage] = useState(property.houseimage);
   const { favorites, toggleFavorite } = useFavorite();
   const saved = favorites.some((favorite) => favorite.id === property.id);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -76,7 +131,7 @@ const details = ({ loaderData }: PropertyProps) => {
           <div className="relative">
             {/* Main image */}
             <img
-              src={displayImage || "/no-image.png"}
+              src={displayImage}
               alt={property.title}
               className="w-full h-80 lg:h-120 object-cover rounded-2xl"
             />
@@ -138,7 +193,7 @@ const details = ({ loaderData }: PropertyProps) => {
           {/* Price */}
           <div className="flex items-baseline flex-wrap gap-2 mt-8">
             <h2 className="text-3xl lg:text-4xl font-bold">
-              ₦{property.price.toLocaleString()}
+              ₦{Number(property.price).toLocaleString("en-NG")}
             </h2>
 
             {property.listingType === "RENT" && (

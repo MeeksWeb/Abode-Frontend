@@ -5,7 +5,7 @@ import type { Agent, Property } from "~/type";
 type ModalProps = {
   setIsModalOpen: (value: boolean) => void;
   property: Property;
-  agent?: Agent;
+  agent?: Agent | null;
 };
 
 const Modal = ({ setIsModalOpen, property, agent }: ModalProps) => {

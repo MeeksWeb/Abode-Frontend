@@ -10,6 +10,7 @@ import type { Agent, StrapiAgent, StrapiResponse } from "~/type";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const apiUrl = import.meta.env.VITE_API_URL;
+  const imageUrl = import.meta.env.VITE_STRAPI_URL;
   const res = await fetch(`${apiUrl}/agents?populate=*`);
 
   if (!res.ok) {
@@ -27,7 +28,9 @@ export async function loader({ request }: Route.LoaderArgs) {
     slug: agent.slug,
     email: agent.email,
     phone: agent.phone,
-    image: agent.image,
+    agentimage: agent.agentimage?.url
+      ? `${agent.agentimage?.url}`
+      : "/no-image.png",
     location: agent.location,
     bio: agent.bio,
   }));

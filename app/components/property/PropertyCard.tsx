@@ -1,4 +1,4 @@
-import { FiArrowRight, FiHeart, FiMapPin } from "react-icons/fi";
+import { FiHeart, FiMapPin } from "react-icons/fi";
 import { LuBath, LuBedDouble, LuSquare } from "react-icons/lu";
 import { Link } from "react-router";
 import { useFavorite } from "~/context/FavoriteContext";
@@ -14,6 +14,10 @@ const PropertyCard = ({
 }) => {
   const { favorites, toggleFavorite } = useFavorite();
   const saved = favorites.some((item) => item.id === property.id);
+
+  const capitalizeName =
+    property.propertyStatus.charAt(0).toUpperCase() +
+    property.propertyStatus.slice(1);
 
   // const vertical = (
   //   <Link to={`/properties/${property.id}`}>
@@ -90,12 +94,12 @@ const PropertyCard = ({
   // );
 
   const horizontal = (
-    <Link className=" md:static" to={`/properties/${property.id}`}>
+    <Link className=" md:static" to={`/properties/${property.documentId}`}>
       <article className="flex flex-row bg-neutral-100 rounded-2xl overflow-hidden">
         {/* Property image */}
         <div className="relative w-[45%] shrink-0">
           <img
-            src={property.image || "/no-image.png"}
+            src={property.houseimage || "/no-image.png"}
             alt={property.title}
             className="w-full h-full object-cover rounded-2xl max-md:absolute max-md:inset-0 md:h-64"
           />
@@ -124,11 +128,14 @@ const PropertyCard = ({
 
         {/* Property information */}
         <div className="flex min-w-0 flex-1 flex-col justify-center wrap-break-word p-3 md:p-6">
-          <Link to={`/properties/${property.id}`}>
-            <h2 className="text-base font-semibold md:text-2xl">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="min-w-0 text-base font-semibold md:text-2xl">
               {property.title}
             </h2>
-          </Link>
+            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-xs text-green-500 font-medium">
+              {capitalizeName}
+            </span>
+          </div>
 
           {/* Location */}
           <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
@@ -139,7 +146,7 @@ const PropertyCard = ({
           {/* Price */}
           <div className="mt-2 md:mt-4">
             <p className="text-primary text-base font-bold md:text-2xl">
-              ₦{property.price.toLocaleString()}
+              ₦{Number(property.price).toLocaleString("en-NG")}
             </p>
           </div>
 
@@ -162,14 +169,6 @@ const PropertyCard = ({
               </span>
             </div>
           </div>
-
-          <Link
-            to={`/properties/${property.id}`}
-            className="flex items-center gap-2 text-primary font-medium text-sm mt-3 md:mt-6 w-fit"
-          >
-            View property
-            <FiArrowRight size={18} />
-          </Link>
         </div>
       </article>
     </Link>

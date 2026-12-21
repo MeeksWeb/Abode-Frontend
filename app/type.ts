@@ -2,16 +2,18 @@ export type Property = {
   id: number;
   documentId: string;
   agent: Agent | null;
+  agentId: number;
   title: string;
   slug: string;
   description: string;
-  locationDetails: Location | null;
   price: number;
   currency: string;
-  pricePeriod: string | null;
-  location?: string;
+  pricePeriod?: string | null;
   city: string;
+  locationName?: string;
+  locationDetails?: Location | null;
   locationId: string;
+  location: string;
   bedrooms: number;
   bathrooms: number;
   area: number;
@@ -20,10 +22,10 @@ export type Property = {
   listingType: string;
   featured: boolean;
   trending: boolean;
-  image: string;
+  houseimage: string;
   images: string[];
   amenities: string[];
-  status: string;
+  propertyStatus: string;
   date: string;
   yearBuilt: number;
   condition: string;
@@ -31,24 +33,26 @@ export type Property = {
 };
 
 export type Agent = {
-  id: string;
+  id: number;
   name: string;
   slug: string;
   email: string;
   phone: string;
   image: string;
+  agentimage: string;
   location: string;
   bio: string;
 };
 
 export type Location = {
-  id: string;
+  id: number;
   name: string;
   slug: string;
   city: string;
   state: string;
   country: string;
   image?: string;
+  cityimage?: string;
 };
 
 export type StrapiResponse<T> = {
@@ -62,12 +66,29 @@ export type StrapiAgent = {
   slug: string;
   email: string;
   phone: string;
-  image: string | null;
+  agentimage?: {
+    url: string;
+    formats?: {
+      large?: [url: string];
+      small?: [url: string];
+      medium?: [url: string];
+      thumbnail?: [url: string];
+    };
+  };
+  image?: {
+    url: string;
+    formats?: {
+      large?: [url: string];
+      small?: [url: string];
+      medium?: [url: string];
+      thumbnail?: [url: string];
+    };
+  };
   bio: string;
-  location?: Location | null;
+  location?: string;
   createdAt: string;
   updatedAt: string;
-  publishedAt: string | null;
+  publishedAt: string;
 };
 
 export type StrapiLocation = {
@@ -78,10 +99,19 @@ export type StrapiLocation = {
   city: string;
   state: string;
   country: string;
-  image: string | null;
+  image: string;
+  cityimage?: {
+    url: string;
+    formats?: {
+      large?: [url: string];
+      small?: [url: string];
+      medium?: [url: string];
+      thumbnail?: [url: string];
+    };
+  };
   createdAt: string;
   updatedAt: string;
-  publishedAt: string | null;
+  publishedAt: string;
 };
 
 export type StrapiProperty = {
@@ -104,7 +134,15 @@ export type StrapiProperty = {
   listingType: "BUY" | "RENT";
   featured: boolean;
   trending: boolean;
-  image: string ;
+  houseimage?: {
+    url: string;
+    formats?: {
+      large?: [url: string];
+      small?: [url: string];
+      medium?: [url: string];
+      thumbnail?: [url: string];
+    };
+  };
   images: string[];
   amenities: string[];
   propertyStatus: string;
@@ -112,8 +150,8 @@ export type StrapiProperty = {
   yearBuilt: number;
   condition: string;
   parkingSpaces: number;
-  agent: Agent | null;
-  location: Location | null;
+  agent: StrapiAgent | null;
+  location: StrapiLocation | null;
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
@@ -128,9 +166,9 @@ export type StrapiVisit = {
   time: string;
   message: string;
   visitStatus: "pending" | "approved" | "rejected" | "completed";
-  property: Property | null;
-  agent: Agent | null;
+  property: Property;
+  agent: Agent;
   createdAt: string;
   updatedAt: string;
-  publishedAt: string | null;
+  publishedAt: string;
 };

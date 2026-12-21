@@ -8,7 +8,7 @@ const AgentCard = ({ agent }: { agent: Agent }) => {
       {/* Agent Image */}
       <div className="relative aspect-4/4.5 rounded-2xl overflow-hidden bg-neutral-100">
         <img
-          src={agent.image}
+          src={agent.agentimage}
           alt={agent.name}
           className="size-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
         />

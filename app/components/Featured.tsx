@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import type { Property } from "~/type";
 import FeaturedCard from "./FeaturedCard";
 
+
 const Featured = ({ properties }: { properties: Property[] }) => {
   const featured = properties
     .filter((property) => property.featured === true)

@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import PropertyCard from "~/components/property/PropertyCard";
 import PropertySearch from "~/components/property/PropertySearch";
 import PropertySort from "~/components/property/PropertySort";
-import type { StrapiProperty, StrapiResponse } from "~/type";
+import type { Property, StrapiProperty, StrapiResponse } from "~/type";
 import type { Route } from "./+types";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -48,10 +48,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     params.set("sort", sort); //_sort for json and sort for strapi
   }
 
-  // if (agentId) {
-  //   params.set("agentId", agentId);
-  // }
-
   if (city) {
     params.set("filters[city][$eq]", city);
   }
@@ -69,7 +65,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
 
   const json: StrapiResponse<StrapiProperty> = await res.json();
-  const properties = json.data.map((item) => ({
+  const properties: Property[] = json.data.map((item) => ({
     id: item.id,
     documentId: item.documentId,
     title: item.title,
@@ -89,16 +85,33 @@ export async function loader({ request }: Route.LoaderArgs) {
     listingType: item.listingType,
     featured: item.featured,
     trending: item.trending,
-    image: item.image,
+    houseimage: item.houseimage?.url
+      ? `${item.houseimage.url}`
+      : "/no-image.png",
     images: item.images,
     amenities: item.amenities,
-    status: item.propertyStatus,
+    propertyStatus: item.propertyStatus,
     date: item.date,
     yearBuilt: item.yearBuilt,
     condition: item.condition,
     parkingSpaces: item.parkingSpaces,
-    agent: item.agent,
-    locationDetails: item.location,
+    agent: item.agent
+      ? {
+          ...item.agent,
+          location: item.agent.location ?? "",
+          image: item.agent.image?.url
+            ? `${imageUrl}${item.agent.image?.url}`
+            : "/no-image.png",
+          agentimage: item.agent.agentimage?.url ?? "/no-image.png",
+        }
+      : null,
+    agentId: item.agent?.id ?? 0,
+    locationDetails: item.location
+      ? {
+          ...item.location,
+          cityimage: item.location.cityimage?.url ?? "/no-image.png",
+        }
+      : null,
   }));
 
   return { properties };
@@ -241,7 +254,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
           </motion.div>
         ))}
       </section>
-
+      {/* 
       {properties.length < 6 && (
         <Link
           to="/properties"
@@ -249,7 +262,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
         >
           All Properties
         </Link>
-      )}
+      )} */}
 
       {/* Pagination */}
       {totalPages > 1 && renderPagination()}

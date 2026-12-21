@@ -8,11 +8,12 @@ const BrowseCities = ({
   properties,
   locations,
 }: {
+  // The home loader maps Strapi records into this shared app property shape.
   properties: Property[];
   locations: Location[];
 }) => {
   const cityImage = (city: string) =>
-    locations.find((location) => location.city === city)?.image ??
+    locations.find((location) => location.city === city)?.cityimage ??
     "/no-image.png";
   const lagos = properties.filter(
     (property) => property.city === "Lagos",

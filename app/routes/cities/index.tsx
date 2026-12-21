@@ -2,12 +2,17 @@ import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { Link } from "react-router";
 import CityCard from "~/components/CityCard";
-import type { Location, Property } from "~/type";
+import type {
+  Location,
+  StrapiLocation,
+  StrapiProperty,
+  StrapiResponse,
+} from "~/type";
 import type { Route } from "./+types";
 
 export async function loader({ request }: Route.LoaderArgs): Promise<{
   locations: Location[];
-  properties: Property[];
+  properties: Pick<StrapiProperty, "city">[];
 }> {
   const apiUrl = import.meta.env.VITE_API_URL;
   const [locaRes, propRes] = await Promise.all([
@@ -15,10 +20,16 @@ export async function loader({ request }: Route.LoaderArgs): Promise<{
     fetch(`${apiUrl}/properties`),
   ]);
 
-  const [locations, properties] = await Promise.all([
-    locaRes.json(),
-    propRes.json(),
-  ]);
+  const locationsJson: StrapiResponse<StrapiLocation> = await locaRes.json();
+  const propertiesJson: StrapiResponse<StrapiProperty> = await propRes.json();
+
+  const locations = locationsJson.data.map((location) => ({
+    ...location,
+  }));
+
+  const properties = propertiesJson.data.map((property) => ({
+    ...property,
+  }));
 
   return { locations, properties };
 }

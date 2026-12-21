@@ -8,16 +8,19 @@ const FeaturedCard = ({ feature }: { feature: Property }) => {
   const { favorites, toggleFavorite } = useFavorite();
   const saved = favorites.some((favorite) => favorite.id === feature.id);
 
+  const status = feature.propertyStatus || "available";
+  const capitalizeName = status.charAt(0).toUpperCase() + status.slice(1);
+
   return (
     <>
-      {/* Property card Verical */}
+      {/* Property card Vertical */}
       <Link to={`/properties/${feature.id}`}>
         <article className="bg-neutral-100/70 hover:bg-neutral-100 rounded-2xl overflow-hidden">
           {/* Property image */}
 
           <div className="relative">
             <img
-              src={feature.image || "/no-image.png"}
+              src={feature.houseimage || "/no-image.png"}
               alt={feature.title}
               className="w-full h-60 object-cover rounded-2xl"
             />
@@ -47,7 +50,12 @@ const FeaturedCard = ({ feature }: { feature: Property }) => {
 
           {/* Property information */}
           <div className="p-4">
-            <h3 className="text-xl font-semibold">{feature.title}</h3>
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="min-w-0 text-xl font-semibold">{feature.title}</h3>
+              <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-xs text-green-500 font-medium">
+                {capitalizeName}
+              </span>
+            </div>
 
             {/* Location */}
             <div className="flex items-center gap-2 text-neutral-500 text-sm mt-2">
@@ -58,7 +66,7 @@ const FeaturedCard = ({ feature }: { feature: Property }) => {
             {/* Price */}
             <div className="flex items-baseline gap-1 mt-3">
               <h4 className="text-primary text-xl font-bold">
-                ₦{feature.price.toLocaleString()}
+                ₦{Number(feature.price).toLocaleString("en-NG")}
               </h4>
             </div>
 
