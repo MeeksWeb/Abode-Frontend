@@ -18,10 +18,12 @@ const Form = ({ listingType }: { listingType: string }) => {
           name="locationId"
           placeholder="Select Location"
           options={[
-            { value: "1", label: "Lekki" },
-            { value: "2", label: "Ikoyi" },
-            { value: "3", label: "Victoria Island" },
-            { value: "4", label: "Ajah" },
+            { value: "1", label: "Lagos" },
+            { value: "2", label: "Ibadan" },
+            { value: "3", label: "Enugu" },
+            { value: "4", label: "Abeokuta" },
+            { value: "5", label: "Abuja" },
+            { value: "6", label: "Port Harcourt" },
           ]}
         />
 
