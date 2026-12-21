@@ -11,7 +11,7 @@ import type { Agent, StrapiAgent, StrapiResponse } from "~/type";
 export async function loader({ request }: Route.LoaderArgs) {
   const apiUrl = import.meta.env.VITE_API_URL;
   const imageUrl = import.meta.env.VITE_STRAPI_URL;
-  const res = await fetch(`${apiUrl}/agents?populate=*`);
+  const res = await fetch(`${apiUrl}/agents?populate=agentimage`);
 
   if (!res.ok) {
     throw new Response("failed to fetch data", {

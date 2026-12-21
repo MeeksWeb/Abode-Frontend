@@ -14,7 +14,6 @@ import type { Route } from "./+types";
 export async function loader({ params }: Route.LoaderArgs) {
   const { id } = params as { id: string };
   const apiUrl = import.meta.env.VITE_API_URL;
-  const imageUrl = import.meta.env.VITE_STRAPI_URL;
 
   const propertyRes = await fetch(
     `${apiUrl}/properties?filters[id][$eq]=${id}&populate=*`,
@@ -85,7 +84,6 @@ export async function loader({ params }: Route.LoaderArgs) {
 type PropertyProps = {
   loaderData: {
     property: Property;
-    // agents: Agent[];
   };
 };
 const details = ({ loaderData }: PropertyProps) => {
