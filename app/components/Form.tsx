@@ -15,15 +15,15 @@ const Form = ({ listingType }: { listingType: string }) => {
         {/* Location */}
         <SelectForm
           label="Location"
-          name="locationId"
+          name="city"
           placeholder="Select Location"
           options={[
-            { value: "1", label: "Lagos" },
-            { value: "2", label: "Ibadan" },
-            { value: "3", label: "Enugu" },
-            { value: "4", label: "Abeokuta" },
-            { value: "5", label: "Abuja" },
-            { value: "6", label: "Port Harcourt" },
+            { value: "Lagos", label: "Lagos" },
+            { value: "Ibadan", label: "Ibadan" },
+            { value: "Enugu", label: "Enugu" },
+            { value: "Abeokuta", label: "Abeokuta" },
+            { value: "Abuja", label: "Abuja" },
+            { value: "Port Harcourt", label: "Port Harcourt" },
           ]}
         />
 

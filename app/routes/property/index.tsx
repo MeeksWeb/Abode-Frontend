@@ -13,12 +13,11 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   //These gets the brower URL value using the key added to the get()...in form, its the name
   const listingType = newUrl.searchParams.get("listingType");
-  const locationId = newUrl.searchParams.get("locationId");
+  // const location = newUrl.searchParams.get("location");
   const propertyType = newUrl.searchParams.get("propertyType");
   const bedrooms = newUrl.searchParams.get("bedrooms");
 
-  const sort = newUrl.searchParams.get("sort"); //sort, isnt part of the home search
-  const agentId = newUrl.searchParams.get("agentId");
+  const sort = newUrl.searchParams.get("sort");
   const city = newUrl.searchParams.get("city");
 
   const params = new URLSearchParams(); //copy the existing URL
@@ -29,10 +28,10 @@ export async function loader({ request }: Route.LoaderArgs) {
     params.set("filters[listingType][$eq]", listingType); //Strapi format
   }
 
-  if (locationId) {
-    // params.set("locationId", locationId);
-    params.set("filters[locationId][$eq]", locationId);
-  }
+  // if (location) {
+  //   // params.set("locationId", locationId);
+  //   params.set("filters[location][$eq]", location);
+  // }
 
   if (propertyType) {
     // params.set("propertyType", propertyType);
