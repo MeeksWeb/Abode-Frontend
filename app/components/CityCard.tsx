@@ -29,7 +29,7 @@ const CityCard = ({
       <div className="absolute bottom-0 left-0 p-6 text-white">
         <h3 className="text-xl font-medium">{cityName}</h3>
         <p className="text-white/80 mt-2 text-sm">
-          {cityCount} {cityCount > 1 ? "propeties" : "property"}{" "}
+          {cityCount} {cityCount > 1 ? "properties" : "property"}{" "}
         </p>
       </div>
       <div className="absolute bottom-8 right-5 size-10 rounded-full bg-white flex items-center justify-center text-neutral-900 group-hover:bg-primary group-hover:text-white transition-colors">
