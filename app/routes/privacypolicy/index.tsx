@@ -211,7 +211,7 @@ export default function PrivacyPolicy() {
               <p>
                 Email:{" "}
                 <a
-                  href="mailto:hello@abode.com"
+                  href="mailto:michaelvic2000@gmail.com"
                   className="font-medium text-primary hover:underline"
                 >
                   michaelvic2000@gmail.com
