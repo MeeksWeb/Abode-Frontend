@@ -67,14 +67,7 @@ const Footer = () => {
                   Rent a property
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/cities"
-                  className="hover:text-white transition-colors"
-                >
-                  Popular locations
-                </Link>
-              </li>
+
               <li>
                 <Link
                   to="/favorites"
@@ -108,10 +101,10 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="mailto:hello@abode.com"
+                  href="mailto:michaelvic2000@gmail.com"
                   className="hover:text-white transition-colors"
                 >
-                  Contact us
+                  Contact us(Demo)
                 </a>
               </li>
             </ul>
@@ -126,10 +119,10 @@ const Footer = () => {
             </p>
 
             <a
-              href="mailto:hello@abode.com"
+              href="mailto:michaelvic2000@gmail.com"
               className="inline-flex items-center gap-2 text-white font-medium hover:text-primary transition-colors"
             >
-              hello@abode.com
+              michaelvic2000@gmail.com
               <FiArrowUpRight size={18} />
             </a>
           </div>

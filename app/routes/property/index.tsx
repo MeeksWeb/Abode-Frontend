@@ -176,7 +176,7 @@ const PropertyPage = ({ loaderData }: Route.ComponentProps) => {
           </h1>
 
           <p className="text-neutral-500 text-lg mt-5">
-            Discover exceptional properties to buy or rent across Lagos.
+            Discover exceptional properties to buy or rent across Nigeria.
           </p>
         </div>
 

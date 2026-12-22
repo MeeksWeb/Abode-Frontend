@@ -74,7 +74,7 @@ const index = () => {
 
           <div>
             <p className=" mb-5 bg-neutral-100 px-4 py-2 w-fit rounded-full text-sm font-medium ">
-              Our Misiion
+              Our Mission
             </p>
 
             <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
